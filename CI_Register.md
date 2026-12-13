@@ -21,7 +21,7 @@ Responsible owner: Shazariza
 | CI ID | Configuration Item | Repository Path | Responsible Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
 | REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 0.1 | Draft |
-| DOC-001 | Project README | README.md | Zulhylmy | 0.1 | Draft |
+| DOC-001 | Project README | README.md | Zulhylmy | 0.1 | Approved |
 | CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.1 | Draft |
 | DES-001 | System Architecture Diagram | TBD | Fatehah | TBD | Planned |
 | DES-002 | Entity Relationship Diagram | TBD | Fatehah | TBD | Planned |
