@@ -24,6 +24,7 @@ Responsible owner: Shazariza
 | DOC-001 | Project README | README.md | Zulhylmy | 0.1 | Approved |
 | CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.1 | Draft |
 | CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.1 | Draft |
+| CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.1 | Pending Baseline Tagging |
 | DES-001 | System Architecture Diagram | TBD | Fatehah | TBD | Planned |
 | DES-002 | Entity Relationship Diagram | TBD | Fatehah | TBD | Planned |
 | DES-003 | UML Use Case Diagram | TBD | Fatehah | TBD | Planned |
