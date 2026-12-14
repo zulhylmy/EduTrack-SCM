@@ -20,9 +20,10 @@ Responsible owner: Shazariza
 
 | CI ID | Configuration Item | Repository Path | Responsible Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
-| REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 0.1 | Draft |
+| REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.0 | Approved |
 | DOC-001 | Project README | README.md | Zulhylmy | 0.1 | Approved |
 | CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.1 | Draft |
+| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.1 | Draft |
 | DES-001 | System Architecture Diagram | TBD | Fatehah | TBD | Planned |
 | DES-002 | Entity Relationship Diagram | TBD | Fatehah | TBD | Planned |
 | DES-003 | UML Use Case Diagram | TBD | Fatehah | TBD | Planned |
