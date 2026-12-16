@@ -1,8 +1,8 @@
 # EduTrack – Configuration Item Register
 
 Document ID: CM-001
-Version: 0.1
-Status: Draft
+Version: 1.0
+Status: Approved
 Initial draft prepared by: Zulhylmy
 Responsible owner: Shazariza
 
@@ -21,9 +21,9 @@ Responsible owner: Shazariza
 | CI ID | Configuration Item | Repository Path | Responsible Owner | Version | Status |
 | --- | --- | --- | --- | --- | --- |
 | REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.0 | Approved |
-| DOC-001 | Project README | README.md | Zulhylmy | 0.1 | Approved |
-| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.1 | Draft |
-| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.1 | Draft |
+| DOC-001 | Project README | README.md | Zulhylmy | 1.0 | Approved |
+| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 1.0 | Approved |
+| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 1.0 | Approved |
 | CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.1 | Pending Baseline Tagging |
 | DES-001 | System Architecture Diagram | TBD | Fatehah | TBD | Planned |
 | DES-002 | Entity Relationship Diagram | TBD | Fatehah | TBD | Planned |
