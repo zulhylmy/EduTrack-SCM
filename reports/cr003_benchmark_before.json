@@ -1,0 +1,32 @@
+{
+  "phase": "before",
+  "sqlite_version": "3.43.1",
+  "total_records": 10000,
+  "returned_records": 100,
+  "student_id": 50,
+  "query_plan": [
+    [
+      3,
+      0,
+      0,
+      "SCAN portfolio_entries"
+    ],
+    [
+      14,
+      0,
+      0,
+      "USE TEMP B-TREE FOR ORDER BY"
+    ]
+  ],
+  "median_query_ms": 0.83276,
+  "samples_ms": [
+    0.836237,
+    0.83276,
+    0.844197,
+    0.789047,
+    0.809857,
+    0.828513,
+    0.845947
+  ],
+  "result_hash": "a4909d8975f98746469d2bc4b6a62665d324d2161b9c3e64f5be9bb604dce8cc"
+}

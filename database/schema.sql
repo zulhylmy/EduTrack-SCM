@@ -57,3 +57,12 @@ CREATE TABLE IF NOT EXISTS assessments (
     FOREIGN KEY (lecturer_id)
         REFERENCES users(user_id)
 );
+
+
+-- CR-003: Portfolio Query Optimization
+CREATE INDEX IF NOT EXISTS idx_portfolio_student_created
+ON portfolio_entries (
+    student_id,
+    created_at DESC,
+    entry_id DESC
+);
