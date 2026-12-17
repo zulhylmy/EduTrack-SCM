@@ -53,3 +53,18 @@ final verification are required before closure.
 
 - https://github.com/zulhylmy/EduTrack-SCM/issues/12
 - https://github.com/zulhylmy/EduTrack-SCM/issues/12#issuecomment-7803386508
+
+## Integrated Verification Update
+
+The previous local run was performed before
+develop synchronization.
+
+The hotfix branch has now been synchronized with
+develop, including the CR-003 database index.
+
+Tested revision: b8980cd3bc62e4a655e49182e71107199b9ffe6a
+
+Integrated regression: 38/38 PASS.
+Failures: 0
+Errors: 0
+Skipped: 0
