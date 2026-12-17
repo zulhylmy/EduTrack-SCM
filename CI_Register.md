@@ -1,3 +1,4 @@
+
 # EduTrack - Configuration Item Register
 
 Document ID: CM-001
@@ -41,7 +42,7 @@ database scripts and testing documents.
 | SRC-001 | Authentication Module | src/authentication/ | Irfan | 0.1.0 | Tested - Pending Final Review |
 | SRC-002 | Portfolio Module | src/portfolio/ | Irfan | 0.1.0 | Tested - Pending Final Review |
 | SRC-003 | Assessment Module | src/assessment/ | Irfan | 0.1.0 | Tested - Pending Final Review |
-| SRC-004 | Main Flask Application | app.py, src/_init_.py | Irfan | 0.1.0 | Tested - Pending Final Review |
+| SRC-004 | Main Flask Application | app.py, src/__init__.py | Irfan | 0.1.0 | Tested - Pending Final Review |
 | SRC-005 | User Interface Templates | templates/ | Irfan | 0.1.0 | Tested - Pending Final Review |
 | CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.1 | PM Approved - CI Passed |
 | CFG-002 | Software Dependencies | requirements.txt | Irfan | 0.1.0 | Verified |
