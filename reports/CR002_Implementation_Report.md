@@ -55,3 +55,26 @@ peer review and release verification remain pending.
 
 - https://github.com/zulhylmy/EduTrack-SCM/issues/13
 - https://github.com/zulhylmy/EduTrack-SCM/issues/13#issuecomment-7803394056
+
+## Integrated Verification Update
+
+CR-001, CR-002 and CR-003 have been synchronized
+in the CR-002 working branch.
+
+Tested revision: 320b6c0bcd36389332bb78ef125c98aa12b77e8c
+
+- Authentication: 13/13 PASS
+- Portfolio management: 9/9 PASS
+- Assessment management: 16/16 PASS
+- PDF export: 6/6 PASS
+- Total integrated regression: 44/44 PASS
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Pytest duration: 13.75 seconds
+- JUnit duration: 13.665 seconds
+
+Evidence: cr002_integrated_results.xml
+
+Remote CI, peer review and final integration
+remain pending.
