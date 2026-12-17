@@ -1,9 +1,12 @@
 # EduTrack – Software Requirements Specification
 
-Document ID: REQ-001
-Version: 0.1
-Status: Draft
-Prepared by: Zulhylmy
+- **Document ID:** REQ-001
+- **Version:** 1.0
+- **Status:** Approved
+- **Prepared by:** Zulhylmy
+- **Approved by:** Zulhylmy (Project Manager)
+- **Approval date:** 2026-12-10
+- **Approval record:** [Issue #2](https://github.com/zulhylmy/EduTrack-SCM/issues/2)
 
 ## 1. Project Scope
 
