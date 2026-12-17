@@ -533,3 +533,163 @@ def test_assessment_history_and_persistence(client):
     assert b"View Assessment" in response.data
 
     assert b"This portfolio has already been assessed." in response.data
+
+
+# CR-002 / FR-008: PDF Export Tests
+
+@pytest.fixture
+def pdf_assessment(client):
+    with flask_app.app_context():
+        db = get_db()
+
+        lecturer = db.execute(
+            "SELECT user_id FROM users WHERE username = ?",
+            ("test_lecturer",)
+        ).fetchone()
+
+        entry = db.execute(
+            "SELECT entry_id FROM portfolio_entries WHERE title = ?",
+            ("Software Engineering Project",)
+        ).fetchone()
+
+        cursor = db.execute(
+            """
+            INSERT INTO assessments
+            (entry_id, lecturer_id, marks, feedback)
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                entry["entry_id"],
+                lecturer["user_id"],
+                85,
+                "Good <work> & clear evidence."
+            )
+        )
+
+        assessment_id = cursor.lastrowid
+        db.commit()
+
+    return client, assessment_id
+
+
+# TC-PDF-001
+def test_cr002_lecturer_download_pdf(pdf_assessment):
+    client, assessment_id = pdf_assessment
+
+    login_lecturer(client)
+
+    response = client.get(
+        f"/lecturer/assessments/{assessment_id}/pdf"
+    )
+
+    assert response.status_code == 200
+    assert response.mimetype == "application/pdf"
+    assert response.data.startswith(b"%PDF-")
+
+    assert "attachment" in response.headers[
+        "Content-Disposition"
+    ]
+
+    assert f"EduTrack_Assessment_{assessment_id}.pdf" in (
+        response.headers["Content-Disposition"]
+    )
+
+    assert "no-store" in response.headers["Cache-Control"]
+    assert "private" in response.headers["Cache-Control"]
+
+
+# TC-PDF-002
+def test_cr002_pdf_content_accuracy(pdf_assessment):
+    from io import BytesIO
+    from pypdf import PdfReader
+
+    client, assessment_id = pdf_assessment
+
+    login_lecturer(client)
+
+    response = client.get(
+        f"/lecturer/assessments/{assessment_id}/pdf"
+    )
+
+    assert response.status_code == 200
+
+    reader = PdfReader(BytesIO(response.data))
+
+    text = " ".join(
+        page.extract_text() or ""
+        for page in reader.pages
+    )
+
+    text = " ".join(text.split())
+
+    assert "EduTrack" in text
+    assert "Student Assessment Report" in text
+    assert "test_student" in text
+    assert "test_lecturer" in text
+    assert "Software Engineering Project" in text
+    assert "85 / 100" in text
+    assert "Good <work> & clear evidence." in text
+    assert "UTC" in text
+
+
+# TC-PDF-003
+def test_cr002_unauthenticated_pdf_access(pdf_assessment):
+    client, assessment_id = pdf_assessment
+
+    response = client.get(
+        f"/lecturer/assessments/{assessment_id}/pdf"
+    )
+
+    assert response.status_code == 302
+    assert response.location.endswith("/login")
+    assert response.mimetype != "application/pdf"
+
+
+# TC-PDF-004
+def test_cr002_student_pdf_access_denied(pdf_assessment):
+    client, assessment_id = pdf_assessment
+
+    login(
+        client,
+        "test_student",
+        "StudentTest123"
+    )
+
+    response = client.get(
+        f"/lecturer/assessments/{assessment_id}/pdf"
+    )
+
+    assert response.status_code == 403
+    assert response.mimetype != "application/pdf"
+
+
+# TC-PDF-005
+def test_cr002_nonexistent_assessment_pdf(pdf_assessment):
+    client, assessment_id = pdf_assessment
+
+    login_lecturer(client)
+
+    response = client.get(
+        "/lecturer/assessments/999999/pdf"
+    )
+
+    assert response.status_code == 404
+    assert response.mimetype != "application/pdf"
+
+
+# TC-PDF-006
+def test_cr002_export_pdf_button(pdf_assessment):
+    client, assessment_id = pdf_assessment
+
+    login_lecturer(client)
+
+    response = client.get("/lecturer/assessments")
+
+    assert response.status_code == 200
+    assert b"Export PDF" in response.data
+
+    expected_url = (
+        f"/lecturer/assessments/{assessment_id}/pdf"
+    )
+
+    assert expected_url.encode() in response.data

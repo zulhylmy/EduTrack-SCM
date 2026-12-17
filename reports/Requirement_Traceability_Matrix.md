@@ -7,14 +7,26 @@
 |---|---|
 | Project | EduTrack - Student Portfolio & Assessment Management System |
 | Document | Requirement Traceability Matrix |
-| Version | 0.2 |
-| Product Version | 0.1.0 (Development) |
+| Version | 0.3 |
+| Product Version | 1.1.0 (Target release) |
 | Prepared by | Zulhylmy - Project Manager |
 | Responsible Reviewer | Haziqah - QA Lead |
 | Date | 17 December 2026 |
-| Reference | REQ-001 (SRS Version 1.0) |
-| Development Branch | feature/initial-product |
+| Reference | REQ-001 (SRS Version 1.1) |
+| Development Branch | feature/cr-002-pdf-export |
 | Status | Pending QA Review |
+
+## Historical Record Notice
+
+Sections 1-15 preserve the original development
+verification and review history.
+
+The official baselines v1.0.0-req,
+v1.0.0-des and v1.0.0-prod are now established.
+
+Section 16 records the current CR-002 update.
+Final consolidated traceability and regression
+results will be recorded during release preparation.
 
 ## 1. Purpose
 
@@ -371,3 +383,46 @@ This document revision addresses the QA review
 findings and remains pending formal QA re-review.
 
 The Product Baseline is not yet established.
+
+
+## 16. CR-002 Traceability Update
+
+Approval record: https://github.com/zulhylmy/EduTrack-SCM/issues/13#issuecomment-7803394056
+
+### Requirement Mapping
+
+| Item | Reference |
+|---|---|
+| Change Request | CR-002 / Issue #13 |
+| User Requirement | UR-006 |
+| Functional Requirement | FR-008 |
+| Use Case | UC-006 |
+| Design | DES-001, DES-003, DES-004 |
+| Implementation | src/assessment/assessment.py |
+| Function | export_assessment_pdf() |
+| Interface | templates/assessment_history.html |
+| Dependencies | requirements.txt |
+| Test File | tests/test_assessment.py |
+| Test Evidence | cr002_pdf_test_results.xml |
+| Local Verification | 6/6 PASS |
+| QA Review | Pending |
+
+### PDF Test Case Traceability
+
+| Test ID | Scenario | Result |
+|---|---|---|
+| TC-PDF-001 | Lecturer PDF download | PASS |
+| TC-PDF-002 | PDF content accuracy | PASS |
+| TC-PDF-003 | Unauthenticated access | PASS |
+| TC-PDF-004 | Student access denied | PASS |
+| TC-PDF-005 | Missing assessment | PASS |
+| TC-PDF-006 | Export PDF button | PASS |
+
+### Updated Requirement Count
+
+- Functional requirements: 8
+- Non-functional requirements: 5
+- Total identified requirements: 13
+
+FR-008 has passed targeted local verification.
+Final integrated verification remains pending.

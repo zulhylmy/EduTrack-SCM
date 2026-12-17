@@ -2,11 +2,11 @@
 # EduTrack – UML Use Case Diagram
 
 Document ID: DES-003
-Version: 0.2
-Status: Revised Draft
+Version: 0.3
+Status: Revised - Pending Review
 Prepared by: Zulhylmy
 Responsible Owner: Fatehah
-Reference: REQ-001 (SRS Version 1.0)
+Reference: REQ-001 (SRS Version 1.1)
 Review Reference: Pull Request #3
 
 ## 1. Overview
@@ -39,6 +39,7 @@ A lecturer can:
 - Log in to EduTrack.
 - Review student portfolio entries.
 - Record assessment marks and feedback.
+- Export completed assessment reports as PDF.
 
 ## 4. Use Case Descriptions
 
@@ -49,6 +50,8 @@ A lecturer can:
 | UC-003 | View Own Portfolio | Student | Retrieve portfolio entries belonging to the authenticated student. |
 | UC-004 | Review Student Portfolio | Lecturer | Retrieve and review a selected student portfolio entry. |
 | UC-005 | Record Marks and Feedback | Lecturer | Record assessment marks and written feedback for a selected portfolio entry. |
+
+| UC-006 | Export Assessment PDF | Lecturer | Download a selected completed assessment report. |
 
 ## 5. Use Case Relationships
 
@@ -89,6 +92,8 @@ who interact with these functions.
 | Review Student Portfolio | Authenticated lecturer | Selected portfolio entry is displayed |
 | Record Marks and Feedback | Authenticated lecturer and selected portfolio entry | Valid assessment is saved |
 
+| Export Assessment PDF | Authenticated lecturer and existing assessment | PDF attachment returned |
+
 ## 7. Business Rules
 
 - Users must authenticate before accessing protected functions.
@@ -107,9 +112,10 @@ who interact with these functions.
 | UC-003 | View Own Portfolio | UR-003 | FR-004 |
 | UC-004 | Review Student Portfolio | UR-004 | FR-005 |
 | UC-005 | Record Marks and Feedback | UR-005 | FR-006, FR-007 |
+| UC-006 | Export Assessment PDF | UR-006 | FR-008 |
 
 All requirement IDs are referenced from REQ-001
-(SRS Version 1.0).
+(SRS Version 1.1).
 
 ## 9. Revision History
 
@@ -117,3 +123,4 @@ All requirement IDs are referenced from REQ-001
 |---|---|---|---|---|
 | 0.1 | 2026-12-14 | Zulhylmy | Initial use case diagram | Draft |
 | 0.2 | 2026-12-15 | Zulhylmy | Replaced Mermaid flowchart with UML notation, clarified use case relationships and verified requirement traceability based on PR #3 review | Pending Review |
+| 0.3 | 2026-12-17 | Zulhylmy | Added UC-006 for CR-002 | Pending Review |

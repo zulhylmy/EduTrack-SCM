@@ -1,12 +1,23 @@
 # EduTrack – Software Requirements Specification
 
 - **Document ID:** REQ-001
-- **Version:** 1.0
-- **Status:** Approved
+- **Version:** 1.1
+- **Status:** Revised - Pending Document Review
 - **Prepared by:** Zulhylmy
 - **Approved by:** Zulhylmy (Project Manager)
 - **Approval date:** 2026-12-10
 - **Approval record:** [Issue #2](https://github.com/zulhylmy/EduTrack-SCM/issues/2)
+
+## Change Authorization
+
+- Original Requirement Baseline: v1.0.0-req
+- Original Product Baseline: v1.0.0-prod
+- Approved Change Request: CR-002
+- Target Release: v1.1.0
+- CCB approval: https://github.com/zulhylmy/EduTrack-SCM/issues/13#issuecomment-7803394056
+
+The original approval record applies to SRS Version 1.0.
+The FR-008 requirement is authorized by CR-002.
 
 ## 1. Project Scope
 
@@ -25,6 +36,10 @@ The first version supports two types of users: students and lecturers.
 - **UR-004** As a lecturer, I want to review a student's portfolio entry so that I can assess the work.
 - **UR-005** As a lecturer, I want to record marks and feedback for an entry so that I can document my assessment.
 
+- **UR-006** As a lecturer, I want to download
+a completed student assessment as a PDF report so
+that I can retain an assessment record.
+
 ## 3. Functional Requirements
 
 - **FR-001** The system shall allow students and lecturers with valid accounts to log in using a username and password. (UR-001)
@@ -40,6 +55,13 @@ The first version supports two types of users: students and lecturers.
 - **FR-006** The system shall allow only lecturers to save a mark between 0 and 100 and written feedback for a selected portfolio entry. (UR-005)
 
 - **FR-007** The system shall reject non-numeric marks and marks outside the range of 0 to 100, and display an error message. (UR-005)
+
+- **FR-008** The system shall allow authenticated
+lecturers to download a selected completed assessment
+as a PDF containing the student username, portfolio
+title, lecturer username, marks, written feedback
+and assessment date. Unauthorized users shall not
+receive the PDF. (UR-006, CR-002)
 
 ## 4. Non-Functional Requirements
 

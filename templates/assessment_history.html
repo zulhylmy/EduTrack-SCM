@@ -950,6 +950,28 @@
 
                         <div class="assessment-footer">
 
+                            <a class="primary-button"
+                               style="background: #dc2626;"
+                               href="{{ url_for(
+                                   'assessment.export_assessment_pdf',
+                                   assessment_id=assessment['assessment_id']
+                               ) }}">
+
+                                <svg width="17" height="17"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     aria-hidden="true">
+                                    <path d="M12 3V15M7 10L12 15 17 10"/>
+                                    <path d="M4 16V21H20V16"/>
+                                </svg>
+
+                                Export PDF
+
+                            </a>
+
+
                             <div class="assessment-date">
 
                                 <svg width="17" height="17"
