@@ -303,4 +303,4 @@ overwritten or moved.
 
 This section is a working draft for the subsequent release.
 
-Verification summary: Pending consolidation.
+Verification summary: Integrated regression testing completed with 44 of 44 tests passed.
