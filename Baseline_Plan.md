@@ -1,9 +1,8 @@
-﻿
 # EduTrack â€“ Baseline Management Plan
 
 Document ID: CM-002
-Version: 0.2
-Status: Pending Review
+Version: 0.3
+Status: Updated - Pending Release Review
 Prepared by: Zulhylmy
 Responsible Owner: Shazariza
 
@@ -27,14 +26,16 @@ This document defines how configuration baselines are established, approved and 
 - Configuration Items: Approved User Requirements, Functional Requirements and Non-Functional Requirements.
 - Main Document: SRS.md
 - Approval Authority: Project Manager
-- Status: Pending baseline tagging
+- Status: Established
+- Baseline commit: e1ba6f5dcb30a9e4bd5de2306d5ac7c74d159e7b
 
 ### 3.2 Design Baseline
 
 - Tag: v1.0.0-des
 - Configuration Items: System Architecture Diagram, ERD, UML Use Case Diagram and Software Design Document.
 - Approval Authority: Project Manager and relevant reviewers
-- Status: Pending completion and approval
+- Status: Established
+- Baseline commit: 34a09f0f5878a34e7b583f73048f322cc2908310
 
 ### 3.3 Product Baseline
 
@@ -126,3 +127,15 @@ in the configuration status records.
 | 0.1 | Initial baseline management plan | Draft |
 | 0.2 | Clarified approval criteria and baseline integrity rules | Pending Review |
 
+
+| 0.3 | Recorded established requirement and design baselines | Pending Release Review |
+
+## 10. Current Baseline Summary
+
+| Baseline | Tag | Status |
+|---|---|---|
+| Requirement | v1.0.0-req | Established |
+| Design | v1.0.0-des | Established |
+| Product | v1.0.0-prod | Pending Final Release Verification |
+
+Existing official tags must remain unchanged.

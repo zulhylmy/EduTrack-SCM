@@ -1,9 +1,8 @@
-﻿
 # EduTrack â€“ Requirement Baseline Record
 
 Document ID: CM-003
-Version: 0.2
-Status: Pending Baseline Tagging
+Version: 0.3
+Status: Baseline Established - Updated Record Pending Review
 Prepared by: Zulhylmy
 Approval Authority: Project Manager
 
@@ -33,19 +32,23 @@ NFR-001 to NFR-005
 - [x] Requirements reviewed by Project Manager.
 - [x] PM approval recorded in GitHub Issue #2.
 - [x] SRS document updated to Version 1.0.
-- [ ] Peer review and integration completed.
-- [ ] Approved revision available on the baseline branch.
-- [ ] Official Git tag v1.0.0-req created.
-- [ ] Tag and commit ID recorded in the CI Register.
+- [x] Peer review and integration completed.
+- [x] Approved revision available on the baseline branch.
+- [x] Official Git tag v1.0.0-req created.
+- [x] Tag and commit ID recorded in the CI Register.
 
 ## 4. Baseline Status
 
-The requirements have been approved by the Project Manager.
+The Requirement Baseline was officially established
+on 17 December 2026.
 
-The official Requirement Baseline remains pending until
-the approved revision is integrated and the Git tag
-v1.0.0-req is created.
+Official tag: v1.0.0-req
 
+The approved requirements were promoted to the
+protected main branch through PR #8.
+
+The local and remote Git tag targets have been
+verified successfully.
 
 ## 5. Requirement Approval Evidence
 
@@ -65,18 +68,25 @@ in SRS Version 1.0.
 Approved SRS Location:
 https://github.com/zulhylmy/EduTrack-SCM/blob/feature/project-documentation/SRS.md
 
-## 6. Outstanding Integration Activities
+## 6. Official Baseline Verification
 
-- Complete documentation review in PR #1.
-- Integrate the approved SRS into develop.
-- Promote approved requirement documentation
-  to the protected baseline branch.
-- Establish and verify tag v1.0.0-req.
-- Update the Configuration Item Register.
+| Item | Details |
+|---|---|
+| Baseline Tag | v1.0.0-req |
+| Baseline Commit | e1ba6f5dcb30a9e4bd5de2306d5ac7c74d159e7b |
+| Establishment Date | 17 December 2026 |
+| Approved SRS Version | 1.0 |
+| Static Library | main |
+| Promotion Reference | PR #8 |
+| Tag Verification | PASS |
+| Baseline Status | Established |
 
-Official baseline commit: Pending
-Official baseline tag verification: Pending
+Official baseline:
+https://github.com/zulhylmy/EduTrack-SCM/tree/v1.0.0-req
 
-PM requirement approval does not independently
-establish an official Git baseline.
+Promotion evidence:
+https://github.com/zulhylmy/EduTrack-SCM/pull/8
 
+The original tagged baseline remains unchanged.
+This updated record documents its establishment
+after verification.

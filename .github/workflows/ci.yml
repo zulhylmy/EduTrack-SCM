@@ -1,11 +1,10 @@
-
 name: EduTrack CI
 
 on:
   push:
-    branches: [feature/qa-ci, feature/initial-product]
+    branches: [feature/qa-ci, feature/initial-product, develop, main]
   pull_request:
-    branches: [feature/initial-product, develop]
+    branches: [feature/initial-product, develop, main]
 
 permissions:
   contents: read
