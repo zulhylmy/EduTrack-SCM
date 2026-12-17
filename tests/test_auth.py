@@ -209,3 +209,77 @@ def test_invalid_csrf_token(client):
 
     with client.session_transaction() as session:
         assert "user_id" not in session
+
+
+# CR-001: Additional authentication regression tests
+
+@pytest.mark.parametrize(
+    "username,password,expected_path",
+    [
+        (
+            "test_student",
+            "TestStudent123",
+            "/student/dashboard"
+        ),
+        (
+            "test_lecturer",
+            "TestLecturer123",
+            "/lecturer/dashboard"
+        )
+    ]
+)
+def test_cr001_valid_login_after_failed_attempt(
+    client, username, password, expected_path
+):
+    failed = login(client, username, "WrongPassword")
+
+    assert failed.request.path == "/login"
+
+    with client.session_transaction() as session:
+        assert "user_id" not in session
+
+    response = login(client, username, password)
+
+    assert response.status_code == 200
+    assert response.request.path == expected_path
+
+    with client.session_transaction() as session:
+        assert "user_id" in session
+
+
+def test_cr001_unknown_username(client):
+    response = login(
+        client,
+        "unknown_user",
+        "TestStudent123"
+    )
+
+    assert response.request.path == "/login"
+    assert b"Invalid username or password." in response.data
+
+    with client.session_transaction() as session:
+        assert "user_id" not in session
+
+
+def test_cr001_empty_password(client):
+    response = login(client, "test_student", "")
+
+    assert response.request.path == "/login"
+    assert b"Username and password are required." in response.data
+
+    with client.session_transaction() as session:
+        assert "user_id" not in session
+
+
+def test_cr001_password_whitespace_not_ignored(client):
+    response = login(
+        client,
+        "test_student",
+        "TestStudent123 "
+    )
+
+    assert response.request.path == "/login"
+
+    with client.session_transaction() as session:
+        assert "user_id" not in session
+
