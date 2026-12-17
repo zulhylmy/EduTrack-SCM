@@ -1,4 +1,11 @@
-# EduTrack
+﻿# EduTrack
+
+Document ID: DOC-001
+Version: 0.2
+Status: Pending Review
+Prepared by: Zulhylmy
+Responsible Owner: Zulhylmy
+
 
 ## Project Overview
 
@@ -46,3 +53,21 @@ product baseline, `v1.0.0-prod`, has been frozen.
 ## Project Documents
 
 - [Software Requirements Specification](SRS.md)
+
+## Configuration Management References
+
+- [Configuration Item Register](CI_Register.md)
+- [Baseline Management Plan](Baseline_Plan.md)
+- [Requirement Baseline Record](Requirement_Baseline_Record.md)
+- [Requirement Approval - Issue #2](https://github.com/zulhylmy/EduTrack-SCM/issues/2)
+- [Design Review - PR #3](https://github.com/zulhylmy/EduTrack-SCM/pull/3)
+- [Initial Product Review - PR #5](https://github.com/zulhylmy/EduTrack-SCM/pull/5)
+
+## Configuration Status
+
+A completed document, successful test or merged feature
+does not automatically establish an official baseline.
+
+Baseline establishment requires formal approval,
+integration and verification of the relevant Git tag.
+

@@ -1,8 +1,8 @@
-
-# EduTrack – Requirement Baseline Record
+﻿
+# EduTrack â€“ Requirement Baseline Record
 
 Document ID: CM-003
-Version: 0.1
+Version: 0.2
 Status: Pending Baseline Tagging
 Prepared by: Zulhylmy
 Approval Authority: Project Manager
@@ -45,3 +45,38 @@ The requirements have been approved by the Project Manager.
 The official Requirement Baseline remains pending until
 the approved revision is integrated and the Git tag
 v1.0.0-req is created.
+
+
+## 5. Requirement Approval Evidence
+
+Approval Authority:
+Zulhylmy - Project Manager
+
+Reviewed SRS Version: 0.1
+Reviewed Commit: e961a29
+Decision: Approved for the requirement baseline
+
+Formal Approval Record:
+https://github.com/zulhylmy/EduTrack-SCM/issues/2#issuecomment-7584176376
+
+The approved requirements are documented
+in SRS Version 1.0.
+
+Approved SRS Location:
+https://github.com/zulhylmy/EduTrack-SCM/blob/feature/project-documentation/SRS.md
+
+## 6. Outstanding Integration Activities
+
+- Complete documentation review in PR #1.
+- Integrate the approved SRS into develop.
+- Promote approved requirement documentation
+  to the protected baseline branch.
+- Establish and verify tag v1.0.0-req.
+- Update the Configuration Item Register.
+
+Official baseline commit: Pending
+Official baseline tag verification: Pending
+
+PM requirement approval does not independently
+establish an official Git baseline.
+

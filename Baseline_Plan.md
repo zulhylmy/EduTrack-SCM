@@ -1,9 +1,9 @@
-
-# EduTrack – Baseline Management Plan
+﻿
+# EduTrack â€“ Baseline Management Plan
 
 Document ID: CM-002
-Version: 0.1
-Status: Draft
+Version: 0.2
+Status: Pending Review
 Prepared by: Zulhylmy
 Responsible Owner: Shazariza
 
@@ -59,3 +59,70 @@ This document defines how configuration baselines are established, approved and 
 After the Product Baseline v1.0.0-prod is frozen, all proposed changes must be submitted through formal Change Requests.
 
 Approved changes must follow the appropriate branching, peer review and verification process before integration.
+
+
+## 6. Approval and Verification Criteria
+
+### Requirement Baseline
+
+- Verify the approved SRS revision.
+- Confirm the PM approval record.
+- Complete document peer review.
+- Integrate the approved requirement documentation.
+- Verify the official baseline tag and target commit.
+
+### Design Baseline
+
+- Complete the architecture, ERD, UML and SDD reviews.
+- Resolve outstanding technical review findings.
+- Record the architect and PM decisions.
+- Verify the official design baseline tag.
+
+### Product Baseline
+
+- Complete source code peer review.
+- Complete independent QA verification.
+- Verify successful CI execution on the release candidate.
+- Include database scripts, QA results and Release Notes.
+- Record formal PM authorization.
+- Verify the official product baseline tag.
+
+## 7. Configuration Status Definitions
+
+Planned:
+The configuration item has not yet been completed.
+
+Draft:
+The item exists but is still being prepared.
+
+Pending Review:
+The item is awaiting formal review and approval.
+
+Approved:
+The required approval has been recorded.
+
+Baselined:
+The approved item is included in a verified,
+officially tagged baseline.
+
+## 8. Baseline Integrity
+
+Official baseline tags must identify specific
+approved commits.
+
+Established baseline tags must not be moved
+or overwritten during subsequent development.
+
+All approved changes after the initial Product
+Baseline must follow formal change control.
+
+Rejected and deferred changes must remain
+in the configuration status records.
+
+## 9. Revision History
+
+| Version | Description | Status |
+|---|---|---|
+| 0.1 | Initial baseline management plan | Draft |
+| 0.2 | Clarified approval criteria and baseline integrity rules | Pending Review |
+
