@@ -303,4 +303,4 @@ overwritten or moved.
 
 This section is a working draft for the subsequent release.
 
-Verification summary: Pending consolidation.
+Verification summary: Configuration review and final release authorization pending.
