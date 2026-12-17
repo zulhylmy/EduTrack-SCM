@@ -87,6 +87,18 @@ def role_required(role):
     return decorator
 
 
+# CR-001: Centralized credential verification
+def credentials_are_valid(user, password):
+    """Verify credentials without modifying the password."""
+    if user is None or not password:
+        return False
+
+    return check_password_hash(
+        user["password_hash"],
+        password
+    )
+
+
 # Login function
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
@@ -106,9 +118,7 @@ def login():
         if not username or not password:
             error = "Username and password are required."
 
-        elif user is None or not check_password_hash(
-            user["password_hash"], password
-        ):
+        elif not credentials_are_valid(user, password):
             error = "Invalid username or password."
 
         else:
