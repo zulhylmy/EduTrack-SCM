@@ -1,4 +1,4 @@
-﻿# EduTrack - Release Notes
+# EduTrack - Release Notes
 
 Document ID: REL-001
 Document Version: 0.1
@@ -89,7 +89,8 @@ preparation and configuration verification.
 The verification results refer to the documented
 initial product development tests.
 
-Final integrated release verification is pending.
+Local integrated regression testing has passed.
+Final CI verification and release approval remain pending.
 
 ## 5. Quality Assurance Results
 
@@ -139,6 +140,35 @@ https://github.com/zulhylmy/EduTrack-SCM/actions/runs/49988385429
 
 The integrated release candidate requires
 additional regression and CI verification.
+
+### 5.4 Integrated Regression Verification
+
+| Item | Result |
+|---|---|
+| Tested Commit | 7bd2a09e57e616c5bbe38b72eff3e5815f7c4a66 |
+| Test Date | 17 December 2026 |
+| Tester | Zulhylmy |
+| Total Tests | 33 |
+| Passed | 33 |
+| Failed | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Pytest Execution Time | 10.63 seconds |
+| XML Execution Time | 10.565 seconds |
+| Exit Code | 0 |
+| Result | PASS |
+
+Test evidence:
+[Integrated Test Results](reports/integrated_test_results.xml)
+
+Screenshot reference:
+Evidence_FT_06F4_Integrated_Regression_Testing.webp
+
+The original developer test report is retained separately.
+
+The integrated regression result applies to the
+tested commit above. Final release candidate CI
+verification and release authorization remain pending.
 
 ## 6. Configuration Baseline References
 
@@ -228,8 +258,8 @@ https://github.com/zulhylmy/EduTrack-SCM
 - [x] Initial product integrated into develop.
 - [x] Previous product CI verification completed.
 - [ ] Release Notes reviewed.
-- [ ] Configuration records updated.
-- [ ] Integrated regression testing completed.
+- [x] Configuration records updated.
+- [x] Integrated regression testing completed.
 - [ ] Final release candidate CI verified.
 - [ ] Project Manager release authorization recorded.
 - [ ] Product promoted to protected main branch.

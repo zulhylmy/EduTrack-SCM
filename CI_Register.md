@@ -43,12 +43,12 @@ database scripts and testing documents.
 | SRC-003 | Assessment Module | src/assessment/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
 | SRC-004 | Main Flask Application | app.py, src/__init__.py | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
 | SRC-005 | User Interface Templates | templates/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.1 | Approved - Previous CI Passed |
+| CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.2 | Trigger Update - Pending Review |
 | CFG-002 | Software Dependencies | requirements.txt | Irfan | 0.1.0 | Verified |
 | CFG-003 | Git Ignore Configuration | .gitignore | Shazariza | 0.1.0 | Verified |
-| TST-001 | Automated Test Cases | tests/ | Haziqah | 0.1 | 33 Tests Passed - Integrated Testing Pending |
-| TST-002 | QA Test Results | reports/QA_Test_Report.md, reports/test_results.xml | Haziqah | 0.2 (report) | QA Approved for Integration |
-| TST-003 | Requirement Traceability Matrix | reports/Requirement_Traceability_Matrix.md | Haziqah | 0.2 | QA Approved for Integration |
+| TST-001 | Automated Test Cases | tests/ | Haziqah | 0.1 | 33 Tests Passed - Integrated Regression Passed |
+| TST-002 | QA Test Results | reports/QA_Test_Report.md, reports/test_results.xml, reports/integrated_test_results.xml | Haziqah | 0.2 (report) | QA Approved for Integration - Release Verification Pending |
+| TST-003 | Requirement Traceability Matrix | reports/Requirement_Traceability_Matrix.md | Haziqah | 0.2 | QA Approved for Integration - Release Verification Pending |
 | DB-001 | Database Scripts | database/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
 | REL-001 | Release Notes | Release_Notes.md | Shazariza | 0.1 | Prepared - Pending Review |
 
@@ -240,7 +240,7 @@ have been completed.
 
 - Review updated configuration records.
 - Review Release Notes.
-- Execute integrated regression testing.
+- Integrated regression testing completed (33/33 PASS).
 - Verify the release candidate CI pipeline.
 - Record Project Manager release authorization.
 - Promote the approved product to main.
