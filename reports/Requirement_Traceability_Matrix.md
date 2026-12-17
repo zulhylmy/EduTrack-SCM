@@ -7,11 +7,11 @@
 |---|---|
 | Project | EduTrack - Student Portfolio & Assessment Management System |
 | Document | Requirement Traceability Matrix |
-| Version | 0.1 |
+| Version | 0.2 |
 | Product Version | 0.1.0 (Development) |
 | Prepared by | Zulhylmy - Project Manager |
 | Responsible Reviewer | Haziqah - QA Lead |
-| Date | 15 December 2026 |
+| Date | 17 December 2026 |
 | Reference | REQ-001 (SRS Version 1.0) |
 | Development Branch | feature/initial-product |
 | Status | Pending QA Review |
@@ -277,7 +277,7 @@ configuration control procedure.
 | QA Lead | Haziqah | Pending Review | Pending |
 | Product Baseline Approval - PM | Zulhylmy | Pending QA Approval | Pending |
 
-QA review reference: Pending
+QA review reference: https://github.com/zulhylmy/EduTrack-SCM/pull/5#pullrequestreview-6373939926
 
 Reviewed product commit: Pending
 
@@ -290,3 +290,84 @@ Baseline status: Not Established
 | Version | Date | Author | Description | Status |
 |---|---|---|---|---|
 | 0.1 | 2026-12-15 | Zulhylmy | Initial traceability matrix mapping all 12 SRS requirements to implementation, test cases and verification evidence | Pending QA Review |
+| 0.2 | 2026-12-17 | Zulhylmy | Addressed QA review findings | Pending QA Review |
+
+
+## 15. QA Review Clarifications
+
+Review date: 17 December 2026
+
+### 15.1 Requirement Version
+
+The approved requirement document is REQ-001,
+SRS Version 1.0.
+
+The product branch previously contained Version 0.1.
+The approved revision has now been synchronized
+from the project documentation branch.
+
+Source revision: 6c79b50
+
+PM approval evidence:
+https://github.com/zulhylmy/EduTrack-SCM/issues/2#issuecomment-7584176376
+
+The official Requirement Baseline tag remains pending.
+
+### 15.2 Regression Testing Records
+
+| Testing Activity | Tester | Date | Result |
+|---|---|---|---|
+| Local development regression | Zulhylmy | 2026-12-15 | 33 passed, 0 failed |
+| Independent QA regression | Haziqah | 2026-12-16 | 33 passed, 0 failed |
+| Automated CI verification | GitHub Actions | 2026-12-17 | Success |
+
+The existing test_results.xml and execution time
+of 10.37 seconds represent the original local
+development regression test.
+
+Independent QA review evidence:
+https://github.com/zulhylmy/EduTrack-SCM/pull/5#pullrequestreview-6373939926
+
+The exact independent QA tested commit and execution
+duration require confirmation from the QA Lead.
+
+### 15.3 Performance Evidence
+
+| Trial | Load Time | Evidence |
+|---|---|---|
+| Trial 1 | 400 ms | Screenshot |
+| Trial 2 | 399 ms | Tester-reported measurement |
+| Trial 3 | 433 ms | Tester-reported measurement |
+| Average | 410.67 ms | Calculated average |
+
+Only Trial 1 has individual screenshot evidence.
+Trials 2 and 3 have no separate screenshots.
+
+The screenshot-supported result of 400 ms meets
+the NFR-001 limit of 2000 ms under the documented
+test conditions of 100 entries and one active user.
+
+Independent performance verification may be
+conducted if required by the QA Lead.
+
+### 15.4 CI Pipeline Verification
+
+Workflow: .github/workflows/ci.yml
+Contributor: Haziqah
+Integration commit: 90f8e5b
+
+Merged workflow PR:
+https://github.com/zulhylmy/EduTrack-SCM/pull/7
+
+Successful CI execution:
+https://github.com/zulhylmy/EduTrack-SCM/actions/runs/49985281884
+
+The latest release candidate must undergo CI
+verification before Product Baseline establishment.
+
+### 15.5 Approval Status
+
+This document revision addresses the QA review
+findings and remains pending formal QA re-review.
+
+The Product Baseline is not yet established.
