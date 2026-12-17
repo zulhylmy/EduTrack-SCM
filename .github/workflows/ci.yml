@@ -1,0 +1,40 @@
+name: EduTrack CI
+
+on:
+  push:
+    branches: [feature/qa-ci, feature/initial-product, develop, main]
+  pull_request:
+    branches: [feature/initial-product, develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Generate temporary secret key
+        run: |
+          echo "EDUTRACK_SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')" >> "$GITHUB_ENV"
+
+      - name: Run automated tests
+        run: python -m pytest -q --junitxml=ci-results.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-results
+          path: ci-results.xml
