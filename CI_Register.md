@@ -1,9 +1,8 @@
-
 # EduTrack - Configuration Item Register
 
 Document ID: CM-001
-Version: 0.2
-Status: PM Approved for Integration
+Version: 0.3
+Status: Updated - Pending Release Review
 Initial draft prepared by: Zulhylmy
 Responsible Owner: Shazariza
 Last Updated: 17 December 2026
@@ -30,28 +29,28 @@ database scripts and testing documents.
 
 | CI ID | Configuration Item | Repository Path | Responsible Owner | Version | Status |
 |---|---|---|---|---|---|
-| REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.0 | PM Approved |
-| DOC-001 | Project README | README.md | Zulhylmy | 0.2 | Peer Reviewed |
-| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.2 | PM Approved for Integration |
-| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.2 | Peer Reviewed |
-| CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.2 | Pending Baseline Tagging |
-| DES-001 | System Architecture Diagram | design/System_Architecture.md | Fatehah | 0.2 | Peer Reviewed |
-| DES-002 | Entity Relationship Diagram | design/ERD.md | Fatehah | 0.2 | Peer Reviewed |
-| DES-003 | UML Use Case Diagram | design/Use_Case_Diagram.md, design/Use_Case_Diagram.svg | Fatehah | 0.2 | Peer Reviewed |
-| DES-004 | Software Design Document | design/SDD.md | Fatehah | 0.2 | Peer Reviewed |
-| SRC-001 | Authentication Module | src/authentication/ | Irfan | 0.1.0 | Tested - Pending Final Review |
-| SRC-002 | Portfolio Module | src/portfolio/ | Irfan | 0.1.0 | Tested - Pending Final Review |
-| SRC-003 | Assessment Module | src/assessment/ | Irfan | 0.1.0 | Tested - Pending Final Review |
-| SRC-004 | Main Flask Application | app.py, src/__init__.py | Irfan | 0.1.0 | Tested - Pending Final Review |
-| SRC-005 | User Interface Templates | templates/ | Irfan | 0.1.0 | Tested - Pending Final Review |
-| CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.1 | PM Approved - CI Passed |
+| REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.0 | Baselined - v1.0.0-req |
+| DOC-001 | Project README | README.md | Zulhylmy | 0.2 | Baselined - v1.0.0-req |
+| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.3 | Updated - Pending Release Review |
+| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.3 | Updated - Pending Release Review |
+| CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.3 | Baseline Verified - Record Pending Review |
+| DES-001 | System Architecture Diagram | design/System_Architecture.md | Fatehah | 0.2 | Baselined - v1.0.0-des |
+| DES-002 | Entity Relationship Diagram | design/ERD.md | Fatehah | 0.2 | Baselined - v1.0.0-des |
+| DES-003 | UML Use Case Diagram | design/Use_Case_Diagram.md, design/Use_Case_Diagram.svg | Fatehah | 0.2 | Baselined - v1.0.0-des |
+| DES-004 | Software Design Document | design/SDD.md | Fatehah | 0.2 | Baselined - v1.0.0-des |
+| SRC-001 | Authentication Module | src/authentication/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
+| SRC-002 | Portfolio Module | src/portfolio/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
+| SRC-003 | Assessment Module | src/assessment/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
+| SRC-004 | Main Flask Application | app.py, src/__init__.py | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
+| SRC-005 | User Interface Templates | templates/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
+| CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.1 | Approved - Previous CI Passed |
 | CFG-002 | Software Dependencies | requirements.txt | Irfan | 0.1.0 | Verified |
 | CFG-003 | Git Ignore Configuration | .gitignore | Shazariza | 0.1.0 | Verified |
-| TST-001 | Automated Test Cases | tests/ | Haziqah | 0.1 | 33 Tests Passed |
-| TST-002 | QA Test Results | reports/QA_Test_Report.md, reports/test_results.xml | Haziqah | 0.2 (report) | Pending Final QA Approval |
-| TST-003 | Requirement Traceability Matrix | reports/Requirement_Traceability_Matrix.md | Haziqah | 0.2 | Pending Final QA Approval |
-| DB-001 | Database Scripts | database/ | Irfan | 0.1.0 | Tested - Pending Final Review |
-| REL-001 | Release Notes | TBD | Shazariza | TBD | Planned |
+| TST-001 | Automated Test Cases | tests/ | Haziqah | 0.1 | 33 Tests Passed - Integrated Testing Pending |
+| TST-002 | QA Test Results | reports/QA_Test_Report.md, reports/test_results.xml | Haziqah | 0.2 (report) | QA Approved for Integration |
+| TST-003 | Requirement Traceability Matrix | reports/Requirement_Traceability_Matrix.md | Haziqah | 0.2 | QA Approved for Integration |
+| DB-001 | Database Scripts | database/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
+| REL-001 | Release Notes | Release_Notes.md | Shazariza | 0.1 | Prepared - Pending Review |
 
 ## 4. Configuration Item Summary
 
@@ -88,26 +87,29 @@ not automatically establish an official baseline.
 
 ## 6. Repository Location References
 
-The listed paths refer to configuration items
-across the current project working branches.
-
-| Configuration Group | Current Branch |
+| Configuration Group | Current Location |
 |---|---|
-| Requirements and Project Documentation | feature/project-documentation |
-| Configuration Item Register | feature/project-documentation |
-| System Design | feature/system-design |
-| Product Source Code | feature/initial-product |
-| CI Workflow | feature/initial-product |
-| QA Documents and Tests | feature/initial-product |
+| Approved Requirements | main - v1.0.0-req |
+| Approved System Design | main - v1.0.0-des |
+| Integrated Product | develop |
+| CI Register and Baseline Record Updates | feature/release-preparation |
+| Release Notes | feature/release-preparation |
+| QA Documents and Tests | develop |
+| CI Workflow | develop |
 
-The Configuration Item Register was integrated
-from feature/ci-register-update into
-feature/project-documentation through PR #6.
+Integration references:
 
-Merge commit: 1f2b7ee
+- Requirement documentation: PR #1, commit 1ce3a11.
+- CI Register: PR #6, commit 1f2b7ee.
+- Requirement promotion: PR #8, commit e1ba6f5.
+- System design integration: PR #3, commit 352eaca.
+- Design promotion: PR #9, commit 34a09f0.
+- Initial product integration: PR #5, commit ea2fee7.
+- Release Notes preparation: commit 40c3853.
 
-The configuration items will be integrated into
-the Controlled Library after the required approvals.
+The previously tagged baseline snapshots remain
+unchanged. Current document revisions are managed
+separately through controlled release preparation.
 
 ## 7. Review and Verification References
 
@@ -153,8 +155,8 @@ https://github.com/zulhylmy/EduTrack-SCM/actions/runs/49988385429
 
 | Baseline | Planned Tag | Status | Commit |
 |---|---|---|---|
-| Requirement | v1.0.0-req | Pending Establishment | TBD |
-| Design | v1.0.0-des | Pending Establishment | TBD |
+| Requirement | v1.0.0-req | Established | e1ba6f5dcb30a9e4bd5de2306d5ac7c74d159e7b |
+| Design | v1.0.0-des | Established | 34a09f0f5878a34e7b583f73048f322cc2908310 |
 | Product | v1.0.0-prod | Pending Establishment | TBD |
 
 Official baseline status must only be updated
@@ -188,6 +190,8 @@ Git commit history records actual contributors.
 | 0.2 | Shazariza | Updated CI paths, versions, statuses and verification references | Reviewed |
 | 0.2 - Approval Record | Zulhylmy | Recorded PM approval and integration of the revised CI Register through PR #6 | PM Approved for Integration |
 
+| 0.3 | Zulhylmy | Recorded established requirement and design baselines and integrated product status | Pending Release Review |
+
 ## 11. Approval Record
 
 Configuration Manager: Shazariza
@@ -199,6 +203,8 @@ Review Reference: Pull Request #6
 Approval Date: 17 December 2026
 
 Reviewed Document Version: 0.2
+
+This historical approval applies to Version 0.2. Version 0.3 remains pending release review.
 
 Decision: Approved for Integration
 
@@ -232,12 +238,11 @@ have been completed.
 
 ## 12. Outstanding Activities
 
-- Complete final project documentation review.
-- Integrate approved documentation into develop.
-- Integrate approved system design documents.
-- Complete final Lead Developer and QA approval.
-- Prepare Release Notes.
-- Establish and verify the three official baselines.
-- Update configuration item statuses and baseline references.
-- Execute formal Change Requests after Product Baseline
-  establishment.
+- Review updated configuration records.
+- Review Release Notes.
+- Execute integrated regression testing.
+- Verify the release candidate CI pipeline.
+- Record Project Manager release authorization.
+- Promote the approved product to main.
+- Establish and verify v1.0.0-prod.
+- Execute formal Change Requests after Product Baseline establishment.
