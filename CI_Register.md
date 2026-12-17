@@ -3,7 +3,7 @@
 
 Document ID: CM-001
 Version: 0.2
-Status: Pending PM Review
+Status: PM Approved for Integration
 Initial draft prepared by: Zulhylmy
 Responsible Owner: Shazariza
 Last Updated: 17 December 2026
@@ -21,7 +21,7 @@ database scripts and testing documents.
 - CI IDs remain unchanged when items are revised.
 - Repository paths are recorded relative to the root.
 - Draft documents use 0.x versions.
-- The first approved document version is 1.0.
+- The first approved final document version is 1.0.
 - Development product versions use 0.x.y.
 - Official product releases use major.minor.patch.
 - TBD means To Be Determined.
@@ -32,7 +32,7 @@ database scripts and testing documents.
 |---|---|---|---|---|---|
 | REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.0 | PM Approved |
 | DOC-001 | Project README | README.md | Zulhylmy | 0.2 | Peer Reviewed |
-| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.2 | Pending PM Review |
+| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.2 | PM Approved for Integration |
 | CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.2 | Peer Reviewed |
 | CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.2 | Pending Baseline Tagging |
 | DES-001 | System Architecture Diagram | design/System_Architecture.md | Fatehah | 0.2 | Peer Reviewed |
@@ -77,12 +77,14 @@ database scripts and testing documents.
   relevant peer reviewer, pending integration.
 - Tested: Recorded verification activities passed.
 - Verified: Relevant configuration checks completed.
+- PM Approved for Integration: The Project Manager
+  has authorized the item for integration.
 - Approved: Required approval has been recorded.
 - Baselined: Included in an official verified
   baseline tag.
 
-Testing and peer review do not automatically
-establish an official baseline.
+Testing, peer review and integration approval do
+not automatically establish an official baseline.
 
 ## 6. Repository Location References
 
@@ -92,31 +94,59 @@ across the current project working branches.
 | Configuration Group | Current Branch |
 |---|---|
 | Requirements and Project Documentation | feature/project-documentation |
-| Configuration Item Register | feature/ci-register-update |
+| Configuration Item Register | feature/project-documentation |
 | System Design | feature/system-design |
 | Product Source Code | feature/initial-product |
 | CI Workflow | feature/initial-product |
 | QA Documents and Tests | feature/initial-product |
 
-These items will be integrated into the
-Controlled Library after the required approvals.
+The Configuration Item Register was integrated
+from feature/ci-register-update into
+feature/project-documentation through PR #6.
+
+Merge commit: 1f2b7ee
+
+The configuration items will be integrated into
+the Controlled Library after the required approvals.
 
 ## 7. Review and Verification References
 
-- Requirement approval: Issue #2
-- Project documentation review: PR #1
-- System design review: PR #3
-- Initial product review: PR #5
-- CI Register review: PR #6
-- CI workflow integration: PR #7
+| Reference | Description |
+|---|---|
+| Issue #2 | PM requirement approval |
+| PR #1 | Project documentation peer review |
+| PR #3 | System design peer review |
+| PR #5 | Initial product technical and QA review |
+| PR #6 | CI Register PM approval and integration |
+| PR #7 | CI workflow approval and integration |
 
 Repository:
 https://github.com/zulhylmy/EduTrack-SCM
 
-Latest verified product revision:
+Requirement Approval:
+https://github.com/zulhylmy/EduTrack-SCM/issues/2
+
+Project Documentation:
+https://github.com/zulhylmy/EduTrack-SCM/pull/1
+
+System Design:
+https://github.com/zulhylmy/EduTrack-SCM/pull/3
+
+Initial Product:
+https://github.com/zulhylmy/EduTrack-SCM/pull/5
+
+CI Register Approval:
+https://github.com/zulhylmy/EduTrack-SCM/pull/6
+
+CI Workflow Integration:
+https://github.com/zulhylmy/EduTrack-SCM/pull/7
+
+Latest verified product revision at the time
+of this register update:
+
 d81270c
 
-Latest successful CI execution:
+Successful CI execution:
 https://github.com/zulhylmy/EduTrack-SCM/actions/runs/49988385429
 
 ## 8. Baseline Tracking
@@ -130,6 +160,10 @@ https://github.com/zulhylmy/EduTrack-SCM/actions/runs/49988385429
 Official baseline status must only be updated
 after the baseline tags and target commits
 have been verified.
+
+The approval and integration of the Configuration
+Item Register do not establish any official
+requirement, design or product baseline.
 
 ## 9. Configuration Control Rules
 
@@ -151,11 +185,59 @@ Git commit history records actual contributors.
 | Version | Author | Description | Status |
 |---|---|---|---|
 | 0.1 | Zulhylmy | Initial CI Register | Draft |
-| 0.2 | Shazariza | Updated CI paths, versions, statuses and verification references | Pending PM Review |
+| 0.2 | Shazariza | Updated CI paths, versions, statuses and verification references | Reviewed |
+| 0.2 - Approval Record | Zulhylmy | Recorded PM approval and integration of the revised CI Register through PR #6 | PM Approved for Integration |
 
 ## 11. Approval Record
 
 Configuration Manager: Shazariza
+
 Approval Authority: Zulhylmy - Project Manager
+
 Review Reference: Pull Request #6
-Decision: Pending
+
+Approval Date: 17 December 2026
+
+Reviewed Document Version: 0.2
+
+Decision: Approved for Integration
+
+Integration Status: Merged into feature/project-documentation
+
+Merge Commit: 1f2b7ee
+
+Approval Evidence:
+https://github.com/zulhylmy/EduTrack-SCM/pull/6
+
+### Approval Justification
+
+The revised Configuration Item Register has
+been reviewed by the Project Manager.
+
+All 22 configuration items have been identified,
+existing CI IDs have been retained, and repository
+paths, versions and configuration statuses have
+been updated.
+
+Review references and CI verification evidence
+have also been recorded.
+
+The register is approved for integration into
+the project documentation branch.
+
+The final register version and baseline records
+will be updated after the remaining formal
+reviews and baseline verification procedures
+have been completed.
+
+## 12. Outstanding Activities
+
+- Complete final project documentation review.
+- Integrate approved documentation into develop.
+- Integrate approved system design documents.
+- Complete final Lead Developer and QA approval.
+- Prepare Release Notes.
+- Establish and verify the three official baselines.
+- Update configuration item statuses and baseline references.
+- Execute formal Change Requests after Product Baseline
+  establishment.
