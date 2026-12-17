@@ -298,3 +298,9 @@ overwritten or moved.
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 0.1 | 2026-12-17 | Zulhylmy | Initial release candidate documentation |
+
+## 15. Version 1.1.0 Release Preparation
+
+This section is a working draft for the subsequent release.
+
+Verification summary: Pending consolidation.
