@@ -282,4 +282,3 @@ def test_cr001_password_whitespace_not_ignored(client):
 
     with client.session_transaction() as session:
         assert "user_id" not in session
-

@@ -6,11 +6,11 @@
             "test_student",
             "TestStudent123"
         )
-    
+
         assert response.status_code == 200
 &gt;       assert response.request.path == "/student/dashboard"
 E       AssertionError: assert '/login' == '/student/dashboard'
-E         
+E
 E         #x1B[0m#x1B[91m- /student/dashboard#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
 E         #x1B[92m+ /login#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
 
@@ -22,11 +22,11 @@ tests\test_auth.py:92: AssertionError</failure></testcase><testcase classname="t
             "test_lecturer",
             "TestLecturer123"
         )
-    
+
         assert response.status_code == 200
 &gt;       assert response.request.path == "/lecturer/dashboard"
 E       AssertionError: assert '/login' == '/lecturer/dashboard'
-E         
+E
 E         #x1B[0m#x1B[91m- /lecturer/dashboard#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
 E         #x1B[92m+ /login#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
 
