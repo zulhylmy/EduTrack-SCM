@@ -282,3 +282,160 @@ def assessment_history():
         assessments=assessments,
         csrf_token=csrf_token()
     )
+
+
+# FR-008 / CR-002: Export assessment report as PDF
+@assessment_bp.route(
+    "/lecturer/assessments/<int:assessment_id>/pdf"
+)
+@role_required("lecturer")
+def export_assessment_pdf(assessment_id):
+    from io import BytesIO
+    from xml.sax.saxutils import escape
+
+    from flask import send_file
+
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import (
+        SimpleDocTemplate,
+        Paragraph,
+        Spacer
+    )
+
+    db = get_db()
+
+    record = db.execute(
+        """
+        SELECT
+            a.assessment_id,
+            a.entry_id,
+            a.marks,
+            a.feedback,
+            a.assessed_at,
+            p.title,
+            student.username AS student_name,
+            lecturer.username AS lecturer_name
+        FROM assessments AS a
+
+        JOIN portfolio_entries AS p
+            ON a.entry_id = p.entry_id
+
+        JOIN users AS student
+            ON p.student_id = student.user_id
+
+        JOIN users AS lecturer
+            ON a.lecturer_id = lecturer.user_id
+
+        WHERE a.assessment_id = ?
+        """,
+        (assessment_id,)
+    ).fetchone()
+
+    if record is None:
+        abort(404)
+
+    buffer = BytesIO()
+
+    document = SimpleDocTemplate(
+        buffer,
+        pagesize=A4,
+        rightMargin=48,
+        leftMargin=48,
+        topMargin=48,
+        bottomMargin=48,
+        title="EduTrack Assessment Report",
+        author="EduTrack"
+    )
+
+    styles = getSampleStyleSheet()
+
+    styles["Title"].textColor = colors.HexColor(
+        "#142d50"
+    )
+
+    styles["Heading2"].textColor = colors.HexColor(
+        "#2563eb"
+    )
+
+    styles["BodyText"].leading = 17
+
+    def safe_text(value):
+        return escape(str(value)).replace(
+            "\n", "<br/>"
+        )
+
+    story = [
+        Paragraph("EduTrack", styles["Title"]),
+        Paragraph(
+            "Student Assessment Report",
+            styles["Heading2"]
+        ),
+        Spacer(1, 18)
+    ]
+
+    fields = [
+        ("Assessment ID", record["assessment_id"]),
+        ("Portfolio ID", record["entry_id"]),
+        ("Student", record["student_name"]),
+        ("Portfolio Title", record["title"]),
+        ("Assessed By", record["lecturer_name"]),
+        ("Assessment Date",
+         str(record["assessed_at"]) + " UTC")
+    ]
+
+    for label, value in fields:
+        story.append(
+            Paragraph(
+                f"<b>{label}:</b> {safe_text(value)}",
+                styles["BodyText"]
+            )
+        )
+        story.append(Spacer(1, 8))
+
+    story.extend([
+        Spacer(1, 12),
+        Paragraph(
+            "Assessment Marks",
+            styles["Heading2"]
+        ),
+        Paragraph(
+            f'{record["marks"]} / 100',
+            styles["Title"]
+        ),
+        Spacer(1, 16),
+        Paragraph(
+            "Written Feedback",
+            styles["Heading2"]
+        ),
+        Paragraph(
+            safe_text(record["feedback"]),
+            styles["BodyText"]
+        ),
+        Spacer(1, 24),
+        Paragraph(
+            "Confidential - Authorized Lecturer Use Only",
+            styles["Italic"]
+        )
+    ])
+
+    document.build(story)
+
+    buffer.seek(0)
+
+    response = send_file(
+        buffer,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=(
+            f"EduTrack_Assessment_{assessment_id}.pdf"
+        ),
+        max_age=0
+    )
+
+    response.headers["Cache-Control"] = (
+        "private, no-store"
+    )
+
+    return response

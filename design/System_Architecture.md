@@ -2,11 +2,11 @@
 # EduTrack – System Architecture
 
 Document ID: DES-001
-Version: 0.2
-Status: Revised Draft
+Version: 0.3
+Status: Revised - Pending Review
 Prepared by: Zulhylmy
 Responsible Owner: Fatehah
-Reference: REQ-001 (SRS Version 1.0)
+Reference: REQ-001 (SRS Version 1.1)
 Review Reference: Pull Request #3
 
 ## 1. Architecture Overview
@@ -28,6 +28,8 @@ security and system reliability.
 | SQLite | Database management |
 | pytest | Automated software testing |
 | GitHub Actions | CI/CD automation |
+| ReportLab | In-memory PDF generation |
+| pypdf | Automated PDF content verification |
 
 ## 3. System Architecture Diagram
 
@@ -161,6 +163,20 @@ Responsibilities:
 7. The Data Layer saves the assessment information.
 8. The system returns a confirmation message.
 
+### 5.4 Assessment PDF Export (FR-008)
+
+1. The lecturer selects Export PDF.
+2. Flask verifies authentication and the lecturer role.
+3. The Assessment Module retrieves the selected
+   assessment using a parameterized SQL query.
+4. ReportLab generates the PDF in memory.
+5. The system returns a private, non-cacheable
+   PDF attachment.
+6. Missing assessment records return HTTP 404.
+
+Students cannot access the export endpoint.
+No new database entity is required.
+
 ## 6. Authentication and Session Management
 
 EduTrack will use username and password authentication.
@@ -190,6 +206,7 @@ The system supports two user roles: Student and Lecturer.
 | View own portfolio entries | Allowed | Not applicable |
 | Review student portfolios | Denied | Allowed |
 | Record marks and feedback | Denied | Allowed |
+| Export assessment PDF | Denied | Allowed |
 | Logout | Allowed | Allowed |
 
 Access control will be enforced on the server side.
@@ -226,6 +243,7 @@ user attempts to access a protected URL directly.
 | FR-005 | Portfolio Review and Access Control |
 | FR-006 | Assessment Module and RBAC |
 | FR-007 | Assessment Input Validation |
+| FR-008 | Assessment Module, RBAC and PDF generation |
 | NFR-001 | Portfolio Retrieval and Database Access |
 | NFR-002 | Password Hashing |
 | NFR-003 | SQLite Persistent Storage |
@@ -238,3 +256,4 @@ user attempts to access a protected URL directly.
 |---|---|---|---|---|
 | 0.1 | 2026-12-14 | Zulhylmy | Initial architecture draft | Draft |
 | 0.2 | 2026-12-15 | Zulhylmy | Expanded layer responsibilities, data flow, authentication and RBAC based on PR #3 review | Pending Review |
+| 0.3 | 2026-12-17 | Zulhylmy | FR-008 PDF export architecture (CR-002) | Pending Review |

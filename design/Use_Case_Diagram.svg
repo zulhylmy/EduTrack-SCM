@@ -1,5 +1,5 @@
 
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10"
       refX="9" refY="5" orient="auto">
@@ -8,12 +8,12 @@
     </marker>
   </defs>
 
-  <rect width="1000" height="600" fill="white"/>
+  <rect width="1000" height="700" fill="white"/>
 
   <g font-family="Arial" fill="#222" text-anchor="middle">
 
     <!-- System Boundary -->
-    <rect x="170" y="40" width="660" height="520"
+    <rect x="170" y="40" width="660" height="620"
       fill="none" stroke="#222" stroke-width="2"/>
     <text x="500" y="68" font-size="20" font-weight="bold">
       EduTrack System
@@ -44,6 +44,7 @@
       <path d="M890 275 L590 135"/>
       <path d="M890 275 H810"/>
       <path d="M890 275 L810 470"/>
+      <path d="M890 275 L810 575"/>
     </g>
 
     <!-- Use Cases -->
@@ -53,6 +54,7 @@
       <ellipse cx="315" cy="410" rx="125" ry="42"/>
       <ellipse cx="685" cy="275" rx="125" ry="42"/>
       <ellipse cx="685" cy="470" rx="125" ry="42"/>
+      <ellipse cx="685" cy="575" rx="125" ry="40"/>
     </g>
 
     <!-- Use Case Labels -->
@@ -70,6 +72,8 @@
 
       <text x="685" y="465">Record Marks</text>
       <text x="685" y="485">and Feedback</text>
+      <text x="685" y="570">Export Assessment</text>
+      <text x="685" y="590">PDF</text>
     </g>
 
     <!-- Extend Relationship -->
