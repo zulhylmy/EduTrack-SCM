@@ -1,7 +1,7 @@
-﻿# EduTrack
+# EduTrack
 
 Document ID: DOC-001
-Version: 0.2
+Version: 0.3
 Status: Pending Review
 Prepared by: Zulhylmy
 Responsible Owner: Zulhylmy
@@ -47,8 +47,7 @@ baselines, change requests, reviews and automated testing.
 4. Test the integrated changes and record the tested commit.
 5. Merge approved releases into `main` after QA verification.
 
-The four simulated change requests will begin after the initial
-product baseline, `v1.0.0-prod`, has been frozen.
+The four Change Requests were submitted after the initial Product Baseline was frozen.
 
 ## Project Documents
 
@@ -71,3 +70,29 @@ does not automatically establish an official baseline.
 Baseline establishment requires formal approval,
 integration and verification of the relevant Git tag.
 
+## Version 1.1.0 Release Candidate
+
+Three approved changes have been integrated:
+
+- Authentication improvement and regression tests.
+- PDF assessment export for lecturers.
+- Database query optimization.
+
+Facial recognition login was rejected by the CCB.
+
+## Configuration and QA Records
+
+- [Release Notes](Release_Notes.md)
+- [Configuration Change Log](reports/csa/Configuration_Change_Log.csv)
+- [CR Status History](reports/csa/CR_Status_History.csv)
+- [CSA Report v1.1.0](reports/csa/CSA_Report_v1.1.0.md)
+- [Requirement Traceability Matrix](reports/Requirement_Traceability_Matrix.md)
+
+## Established Baselines
+
+- v1.0.0-req
+- v1.0.0-des
+- v1.0.0-prod
+
+The subsequent v1.1.0 release awaits final
+approval, promotion and tag verification.

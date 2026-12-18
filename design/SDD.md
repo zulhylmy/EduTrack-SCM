@@ -535,3 +535,29 @@ before final release promotion.
 | 0.1 | 2026-12-14 | Zulhylmy | Initial software design document | Draft |
 | 0.2 | 2026-12-15 | Zulhylmy | Expanded layer responsibilities, module interactions, session management, RBAC and ERD consistency based on PR #3 review | Pending Review |
 | 0.3 | 2026-12-17 | Zulhylmy | Added FR-008 PDF export design | Pending Review |
+
+
+## 14. CR-003 Portfolio Query Optimization
+
+Related requirement: NFR-001
+Change Request: CR-003 / Issue #14
+
+The SQLite schema includes a composite index:
+
+    idx_portfolio_student_created
+    (student_id, created_at DESC, entry_id DESC)
+
+The index improves portfolio lookup and ordering.
+
+No entity, foreign key relationship or existing
+record is changed. The logical ERD remains valid.
+
+The recorded synthetic benchmark demonstrated
+an 81.04% reduction in median query execution time.
+
+Database integrity and regression testing passed.
+
+Integration reference: PR #16, commit 683632d.
+
+This physical design update is included in the
+Version 0.3 release candidate documentation.

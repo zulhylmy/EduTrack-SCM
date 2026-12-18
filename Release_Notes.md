@@ -1,12 +1,25 @@
 # EduTrack - Release Notes
 
 Document ID: REL-001
-Document Version: 0.1
-Target Product Version: 1.0.0
-Status: Release Candidate - Pending Final Approval
+Document Version: 0.2
+Target Product Version: 1.1.0
+Status: v1.1.0 Candidate - Pending Final Approval
 Prepared by: Zulhylmy - Project Manager
 Responsible Owner: Shazariza - Configuration Manager
 Preparation Date: 17 December 2026
+
+## Historical Record Notice
+
+Sections 1-14 retain the initial Version 1.0.0
+release preparation history.
+
+The original Product Baseline was established
+through PR #11 on 17 December 2026.
+
+Official tag: v1.0.0-prod
+Commit: 48c17495762301a2496abf62d91e7e3eff4a0360
+
+Sections 15-16 describe Version 1.1.0 preparation.
 
 ## 1. Release Overview
 
@@ -307,3 +320,85 @@ This section is a working draft for the subsequent release.
 
 - Integrated regression testing completed with 44 of 44 tests passed.
 - Configuration review and final release authorization remain pending.
+
+## 16. Version 1.1.0 Release Candidate
+
+Preparation date: 18 December 2026
+Previous release: v1.0.0-prod
+Target release: v1.1.0
+
+### 16.1 Implemented Changes
+
+| Change Request | Improvement | Integration |
+|---|---|---|
+| CR-001 | Centralized credential verification and additional authentication tests | PR #17 |
+| CR-002 | Lecturer-only PDF assessment report export (FR-008) | PR #18 |
+| CR-003 | Composite database index for portfolio retrieval | PR #16 |
+| CR-004 | Facial recognition login rejected | Issue #15 |
+
+All four Change Requests are closed.
+
+### 16.2 Verification Results
+
+- Authentication tests: 13/13 passed.
+- Portfolio tests: 9/9 passed.
+- Assessment tests: 16/16 passed.
+- PDF export tests: 6/6 passed.
+- Integrated regression: 44/44 passed.
+- Failures, errors and skipped tests: 0.
+- Requirements mapped: 13/13.
+- Configuration items: 25.
+- Change Request closure rate: 100%.
+
+CR-003 recorded an 81.04% reduction in median query
+execution time in an isolated synthetic benchmark.
+
+Latest approved product integration:
+1abfbca1803e483864cbe68762a36cb55d7d903b
+
+Post-merge CI:
+https://github.com/zulhylmy/EduTrack-SCM/actions/runs/50274760995
+
+### 16.3 Installation and Database Update
+
+Install the pinned dependencies from requirements.txt.
+
+For an existing database, create a backup before
+applying the updated schema.
+
+Preserve existing records and verify database
+integrity after initialization.
+
+### 16.4 Supporting Configuration Records
+
+- [CI Register](CI_Register.md)
+- [SRS](SRS.md)
+- [Traceability Matrix](reports/Requirement_Traceability_Matrix.md)
+- [Final CSA Report](reports/csa/CSA_Report_v1.1.0.md)
+- [Configuration Change Log](reports/csa/Configuration_Change_Log.csv)
+- [CR Status History](reports/csa/CR_Status_History.csv)
+
+### 16.5 Known Limitations
+
+- Authentication defect reproduction was simulated.
+- The query benchmark does not measure overall website latency.
+- Historical non-functional checks were not all repeated.
+- PDF standard fonts may have limited Unicode support.
+- Comprehensive penetration and concurrent load testing
+  were not performed.
+
+### 16.6 Release Approval Checklist
+
+- [x] Original baselines preserved.
+- [x] All Change Requests formally decided and closed.
+- [x] Three approved changes integrated into develop.
+- [x] Integrated regression completed.
+- [x] Controlled merge conflict resolved locally.
+- [x] CSA Report generated.
+- [ ] Final release candidate CI verified.
+- [ ] Final release peer approval recorded.
+- [ ] PM release authorization recorded.
+- [ ] Release promoted to protected main.
+- [ ] Official v1.1.0 tag established.
+
+Release decision: Pending final approval.

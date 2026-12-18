@@ -2,9 +2,9 @@ name: EduTrack CI
 
 on:
   push:
-    branches: [feature/qa-ci, feature/initial-product, develop, main]
+    branches: ["feature/**", "hotfix/**", develop, main]
   pull_request:
-    branches: [feature/initial-product, develop, main]
+    branches: ["feature/**", "hotfix/**", develop, main]
 
 permissions:
   contents: read
@@ -38,3 +38,60 @@ jobs:
         with:
           name: pytest-results
           path: ci-results.xml
+
+
+      - name: Generate configuration status record
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from datetime import datetime, timezone
+          import xml.etree.ElementTree as ET
+
+          record = {
+              "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+              "repository": os.getenv("GITHUB_REPOSITORY"),
+              "commit": os.getenv("GITHUB_SHA"),
+              "ref": os.getenv("GITHUB_REF"),
+              "event": os.getenv("GITHUB_EVENT_NAME"),
+              "actor": os.getenv("GITHUB_ACTOR"),
+              "run_id": os.getenv("GITHUB_RUN_ID"),
+              "head_ref": os.getenv("GITHUB_HEAD_REF"),
+              "base_ref": os.getenv("GITHUB_BASE_REF")
+          }
+
+          xml = Path("ci-results.xml")
+
+          if xml.exists():
+              suite = ET.parse(xml).getroot().find("testsuite")
+              if suite is not None:
+                  for key in ["tests", "failures", "errors", "skipped"]:
+                      record[key] = int(suite.attrib.get(key, 0))
+
+                  record["verification"] = (
+                      "PASS"
+                      if record["tests"] > 0
+                      and not any(record[k] for k in [
+                          "failures", "errors", "skipped"
+                      ])
+                      else "NOT_PASS"
+                  )
+          else:
+              record["verification"] = "NO_TEST_RESULTS"
+
+          Path("ci-configuration-status.json").write_text(
+              json.dumps(record, indent=2),
+              encoding="utf-8"
+          )
+
+          print(json.dumps(record, indent=2))
+          PY
+
+      - name: Upload configuration status record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: configuration-status-record
+          path: ci-configuration-status.json

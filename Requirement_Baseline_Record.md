@@ -1,7 +1,7 @@
-# EduTrack â€“ Requirement Baseline Record
+# EduTrack - Requirement Baseline Record
 
 Document ID: CM-003
-Version: 0.3
+Version: 0.4
 Status: Baseline Established - Updated Record Pending Review
 Prepared by: Zulhylmy
 Approval Authority: Project Manager
@@ -90,3 +90,23 @@ https://github.com/zulhylmy/EduTrack-SCM/pull/8
 The original tagged baseline remains unchanged.
 This updated record documents its establishment
 after verification.
+
+## 7. Subsequent Requirement Change
+
+CR-002 introduced UR-006 and FR-008.
+
+- Approval authority: CCB.
+- Change Request: Issue #13.
+- Updated SRS version: 1.1.
+- Architecture review: Approved through PR #18.
+- PDF export tests: 6/6 passed.
+- Integrated regression: 44/44 passed.
+
+Integration commit:
+1abfbca1803e483864cbe68762a36cb55d7d903b
+
+The original Requirement Baseline v1.0.0-req
+remains unchanged.
+
+The revised SRS is included in the v1.1.0
+release candidate.
