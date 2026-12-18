@@ -2,11 +2,11 @@
 # EduTrack – Software Design Document
 
 Document ID: DES-004
-Version: 0.2
-Status: Revised Draft
+Version: 0.3
+Status: Revised - Pending Review
 Prepared by: Zulhylmy
 Responsible Owner: Fatehah
-Reference: REQ-001 (SRS Version 1.0)
+Reference: REQ-001 (SRS Version 1.1)
 Review Reference: Pull Request #3
 
 ## 1. Introduction
@@ -193,6 +193,37 @@ Outputs:
 - Validation or authorization error message.
 
 Related Requirements: FR-005, FR-006, FR-007.
+
+### 4.4 Assessment PDF Export
+
+Related Requirement: FR-008
+Change Request: CR-002
+
+Endpoint:
+GET /lecturer/assessments/<assessment_id>/pdf
+
+Function: export_assessment_pdf()
+
+Inputs:
+- Selected assessment ID.
+- Authenticated lecturer session.
+
+Processing:
+1. Verify the lecturer role.
+2. Retrieve the assessment with a parameterized query.
+3. Return HTTP 404 if the assessment does not exist.
+4. Escape dynamic text for PDF rendering.
+5. Generate the assessment PDF in memory.
+6. Return a downloadable PDF attachment.
+
+Security:
+- Unauthenticated requests redirect to login.
+- Student requests receive HTTP 403.
+- Responses use private, no-store cache control.
+- No PDF files are stored on the server.
+
+Output:
+- EduTrack_Assessment_<assessment_id>.pdf
 
 ## 5. Module Interactions
 
@@ -395,6 +426,7 @@ Application secrets must not be committed to GitHub.
 | View own portfolio entries | Allowed | Not applicable |
 | Review student portfolios | Denied | Allowed |
 | Record marks and feedback | Denied | Allowed |
+| Export assessment PDF | Denied | Allowed |
 | Logout | Allowed | Allowed |
 
 All access control checks must be enforced
@@ -455,6 +487,7 @@ maintainability.
 | FR-005 | Lecturer Portfolio Review |
 | FR-006 | Assessment Module and RBAC |
 | FR-007 | Assessment Input Validation |
+| FR-008 | Assessment PDF Export and RBAC |
 | NFR-001 | Portfolio Retrieval and Database Access |
 | NFR-002 | Salted Password Hashing |
 | NFR-003 | SQLite Persistent Storage |
@@ -462,7 +495,7 @@ maintainability.
 | NFR-005 | Modular Source Code Structure |
 
 All requirement IDs are referenced from REQ-001
-(SRS Version 1.0).
+(SRS Version 1.1).
 
 ## 11. Design Consistency
 
@@ -486,9 +519,45 @@ All proposed design changes require review and approval
 before inclusion in the official Design Baseline
 v1.0.0-des.
 
+### 12.1 CR-002 Revision Status
+
+The original design remains frozen in v1.0.0-des.
+Version 0.3 implements the authorized FR-008 design
+change for target release v1.1.0.
+
+The revised document requires technical review
+before final release promotion.
+
 ## 13. Revision History
 
 | Version | Date | Author | Description | Status |
 |---|---|---|---|---|
 | 0.1 | 2026-12-14 | Zulhylmy | Initial software design document | Draft |
 | 0.2 | 2026-12-15 | Zulhylmy | Expanded layer responsibilities, module interactions, session management, RBAC and ERD consistency based on PR #3 review | Pending Review |
+| 0.3 | 2026-12-17 | Zulhylmy | Added FR-008 PDF export design | Pending Review |
+
+
+## 14. CR-003 Portfolio Query Optimization
+
+Related requirement: NFR-001
+Change Request: CR-003 / Issue #14
+
+The SQLite schema includes a composite index:
+
+    idx_portfolio_student_created
+    (student_id, created_at DESC, entry_id DESC)
+
+The index improves portfolio lookup and ordering.
+
+No entity, foreign key relationship or existing
+record is changed. The logical ERD remains valid.
+
+The recorded synthetic benchmark demonstrated
+an 81.04% reduction in median query execution time.
+
+Database integrity and regression testing passed.
+
+Integration reference: PR #16, commit 683632d.
+
+This physical design update is included in the
+Version 0.3 release candidate documentation.

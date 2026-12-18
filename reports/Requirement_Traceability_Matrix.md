@@ -7,14 +7,26 @@
 |---|---|
 | Project | EduTrack - Student Portfolio & Assessment Management System |
 | Document | Requirement Traceability Matrix |
-| Version | 0.2 |
-| Product Version | 0.1.0 (Development) |
+| Version | 0.4 |
+| Product Version | 1.1.0 (Target release) |
 | Prepared by | Zulhylmy - Project Manager |
 | Responsible Reviewer | Haziqah - QA Lead |
 | Date | 17 December 2026 |
-| Reference | REQ-001 (SRS Version 1.0) |
-| Development Branch | feature/initial-product |
+| Reference | REQ-001 (SRS Version 1.1) |
+| Development Branch | feature/release-v1.1.0-preparation |
 | Status | Pending QA Review |
+
+## Historical Record Notice
+
+Sections 1-15 preserve the original development
+verification and review history.
+
+The official baselines v1.0.0-req,
+v1.0.0-des and v1.0.0-prod are now established.
+
+Section 16 records the current CR-002 update.
+Final consolidated traceability and regression
+results will be recorded during release preparation.
 
 ## 1. Purpose
 
@@ -371,3 +383,115 @@ This document revision addresses the QA review
 findings and remains pending formal QA re-review.
 
 The Product Baseline is not yet established.
+
+
+## 16. CR-002 Traceability Update
+
+Approval record: https://github.com/zulhylmy/EduTrack-SCM/issues/13#issuecomment-7803394056
+
+### Requirement Mapping
+
+| Item | Reference |
+|---|---|
+| Change Request | CR-002 / Issue #13 |
+| User Requirement | UR-006 |
+| Functional Requirement | FR-008 |
+| Use Case | UC-006 |
+| Design | DES-001, DES-003, DES-004 |
+| Implementation | src/assessment/assessment.py |
+| Function | export_assessment_pdf() |
+| Interface | templates/assessment_history.html |
+| Dependencies | requirements.txt |
+| Test File | tests/test_assessment.py |
+| Test Evidence | cr002_pdf_test_results.xml |
+| Local Verification | 6/6 PASS |
+| QA Review | Pending |
+
+### PDF Test Case Traceability
+
+| Test ID | Scenario | Result |
+|---|---|---|
+| TC-PDF-001 | Lecturer PDF download | PASS |
+| TC-PDF-002 | PDF content accuracy | PASS |
+| TC-PDF-003 | Unauthenticated access | PASS |
+| TC-PDF-004 | Student access denied | PASS |
+| TC-PDF-005 | Missing assessment | PASS |
+| TC-PDF-006 | Export PDF button | PASS |
+
+### Updated Requirement Count
+
+- Functional requirements: 8
+- Non-functional requirements: 5
+- Total identified requirements: 13
+
+FR-008 has passed targeted local verification.
+Final integrated verification remains pending.
+
+
+## 17. Consolidated Release Traceability
+
+Target release: v1.1.0
+
+Sections 1-16 retain historical development
+and verification records. This section records
+the current integrated release candidate.
+
+| Requirement | Design CI | Implementation | Verification Evidence | Related CR |
+|---|---|---|---|---|
+| FR-001 | DES-001, DES-003, DES-004 | src/authentication/auth.py | Valid login and additional login recovery tests | CR-001 |
+| FR-002 | DES-004 | src/authentication/auth.py | Invalid password, unknown user, empty password and whitespace tests | CR-001 |
+| FR-003 | DES-002, DES-003, DES-004 | src/portfolio/portfolio.py | Portfolio creation and validation tests | None |
+| FR-004 | DES-002, DES-003, DES-004 | src/portfolio/portfolio.py | Portfolio ownership tests | CR-003 supporting regression |
+| FR-005 | DES-001, DES-003, DES-004 | src/assessment/assessment.py | Lecturer portfolio review tests | None |
+| FR-006 | DES-002, DES-003, DES-004 | src/assessment/assessment.py | Assessment creation and access tests | None |
+| FR-007 | DES-004 | src/assessment/assessment.py | Invalid and boundary marks tests | None |
+| FR-008 | DES-001, DES-003, DES-004 | src/assessment/assessment.py, templates/assessment_history.html | TC-PDF-001 to TC-PDF-006 | CR-002 |
+| NFR-001 | DES-001, DES-004 | database/schema.sql, src/portfolio/portfolio.py | Baseline page timing and CR-003 query benchmark | CR-003 |
+| NFR-002 | DES-001, DES-004 | database/seed.py, src/authentication/auth.py | Baseline hash verification and authentication regression | CR-001 |
+| NFR-003 | DES-002, DES-004 | database/db.py, database/schema.sql | Persistence tests and database integrity evidence | CR-003 |
+| NFR-004 | DES-004 | templates/ | Baseline usability checks and validation regression | CR-001, CR-002 |
+| NFR-005 | DES-001, DES-004 | app.py, src/ | Baseline modular structure checks and regression | CR-001, CR-002 |
+
+### Current Automated Regression Results
+
+| Module | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Authentication | 13 | 13 | 0 |
+| Portfolio | 9 | 9 | 0 |
+| Assessment | 16 | 16 | 0 |
+| PDF Export | 6 | 6 | 0 |
+| Total | 44 | 44 | 0 |
+
+Evidence: [Integrated Test Results](cr002_integrated_results.xml)
+
+Pytest duration: 13.75 seconds.
+JUnit duration: 13.665 seconds.
+
+PR #18 CI:
+https://github.com/zulhylmy/EduTrack-SCM/actions/runs/50046231602
+
+### Change Request Traceability
+
+| CR | Requirement | Integration / Decision Evidence |
+|---|---|---|
+| CR-001 | FR-001, FR-002, NFR-002 | PR #17 / Issue #12 |
+| CR-002 | UR-006, FR-008 | PR #18 / Issue #13 |
+| CR-003 | NFR-001, NFR-003 | PR #16 / Issue #14 |
+| CR-004 | Proposed enhancement excluded | Issue #15 - Rejected |
+
+### Traceability Summary
+
+- Functional requirements identified: 8
+- Non-functional requirements identified: 5
+- Total requirements mapped: 13
+- Requirement traceability mapping: 13/13 (100%)
+- Integrated automated tests: 44/44 passed locally
+
+The mapping rate is not a source-code coverage rate.
+
+Historical non-functional verification results
+remain supporting evidence. The entire original
+non-functional verification procedure has not
+been independently repeated for this release.
+
+Final release verification remains pending.

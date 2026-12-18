@@ -1,7 +1,7 @@
-# EduTrack â€“ Baseline Management Plan
+# EduTrack - Baseline Management Plan
 
 Document ID: CM-002
-Version: 0.3
+Version: 0.4
 Status: Updated - Pending Release Review
 Prepared by: Zulhylmy
 Responsible Owner: Shazariza
@@ -42,7 +42,9 @@ This document defines how configuration baselines are established, approved and 
 - Tag: v1.0.0-prod
 - Configuration Items: Source Code, Database Scripts, QA Test Results and Release Notes.
 - Approval Authority: Project Manager after QA verification
-- Status: Pending completion and approval
+- Status: Established
+- Baseline commit: 48c17495762301a2496abf62d91e7e3eff4a0360
+- Promotion reference: PR #11
 
 ## 4. Baseline Control Procedure
 
@@ -136,6 +138,28 @@ in the configuration status records.
 |---|---|---|
 | Requirement | v1.0.0-req | Established |
 | Design | v1.0.0-des | Established |
-| Product | v1.0.0-prod | Pending Final Release Verification |
+| Product | v1.0.0-prod | Established |
+| Subsequent Release | v1.1.0 | Pending final approval |
 
 Existing official tags must remain unchanged.
+
+## 11. Version 1.1.0 Release Control
+
+The three approved Change Requests have been
+integrated into the Controlled Library (develop).
+
+Release preparation includes the consolidated
+configuration records, regression evidence and
+merge conflict resolution history.
+
+The final promotion PR requires peer approval,
+successful CI and PM authorization before merging
+into protected main.
+
+Create the annotated v1.1.0 tag only after
+post-merge verification succeeds.
+
+Never move or overwrite the original baseline tags.
+
+Revision 0.4: Updated release control on
+18 December 2026.

@@ -1,0 +1,23 @@
+CR_ID,Timestamp_UTC,Status,Responsible_Role,Activity,Evidence
+CR-001,2026-12-17T09:50:45Z,Submitted,Zulhylmy,Issue created,https://github.com/zulhylmy/EduTrack-SCM/issues/12
+CR-002,2026-12-17T09:53:17Z,Submitted,Zulhylmy,Issue created,https://github.com/zulhylmy/EduTrack-SCM/issues/13
+CR-003,2026-12-17T09:53:39Z,Submitted,Zulhylmy,Issue created,https://github.com/zulhylmy/EduTrack-SCM/issues/14
+CR-004,2026-12-17T09:53:57Z,Submitted,Zulhylmy,Issue created,https://github.com/zulhylmy/EduTrack-SCM/issues/15
+CR-001,2026-12-17T10:00:54Z,Evaluated,Zulhylmy,Impact score 11/16,https://github.com/zulhylmy/EduTrack-SCM/issues/12#issuecomment-7802267945
+CR-002,2026-12-17T10:01:18Z,Evaluated,Zulhylmy,Impact score 11/16,https://github.com/zulhylmy/EduTrack-SCM/issues/13#issuecomment-7802278361
+CR-003,2026-12-17T10:01:32Z,Evaluated,Zulhylmy,Impact score 6/16,https://github.com/zulhylmy/EduTrack-SCM/issues/14#issuecomment-7802284534
+CR-004,2026-12-17T10:01:47Z,Evaluated,Zulhylmy,Impact score 15/16,https://github.com/zulhylmy/EduTrack-SCM/issues/15#issuecomment-7802290437
+CR-003,2026-12-17T10:07:09Z,Decided,PM,Approved,https://github.com/zulhylmy/EduTrack-SCM/issues/14#issuecomment-7802426557
+CR-003,2026-12-17T10:33:52Z,Implemented,Zulhylmy,Database index implementation,https://github.com/zulhylmy/EduTrack-SCM/commit/95e9c00
+CR-001,2026-12-17T10:45:22Z,Decided,CCB,Approved,https://github.com/zulhylmy/EduTrack-SCM/issues/12#issuecomment-7803386508
+CR-002,2026-12-17T10:45:39Z,Decided,CCB,Approved,https://github.com/zulhylmy/EduTrack-SCM/issues/13#issuecomment-7803394056
+CR-004,2026-12-17T10:45:57Z,Decided,CCB,Rejected,https://github.com/zulhylmy/EduTrack-SCM/issues/15#issuecomment-7803401340
+CR-004,2026-12-17T10:46:44Z,Closed,Zulhylmy,Closed as not planned,https://github.com/zulhylmy/EduTrack-SCM/issues/15
+CR-003,2026-12-17T10:56:25Z,Verified,GitHub Actions,Post-merge CI success,https://github.com/zulhylmy/EduTrack-SCM/actions/runs/50036551808
+CR-003,2026-12-17T10:59:12Z,Closed,Zulhylmy,Completed,https://github.com/zulhylmy/EduTrack-SCM/issues/14
+CR-001,2026-12-17T11:11:21Z,Implemented,Zulhylmy,Initial implementation commit,https://github.com/zulhylmy/EduTrack-SCM/commit/1adb2a6
+CR-001,2026-12-17T11:40:24Z,Verified,GitHub Actions,Post-merge CI success,https://github.com/zulhylmy/EduTrack-SCM/actions/runs/50044294150
+CR-001,2026-12-17T11:42:43Z,Closed,Zulhylmy,Completed,https://github.com/zulhylmy/EduTrack-SCM/issues/12
+CR-002,2026-12-17T11:49:33Z,Implemented,Zulhylmy,Integrated implementation checked in,https://github.com/zulhylmy/EduTrack-SCM/commit/677e8ec
+CR-002,2026-12-18T10:19:50Z,Verified,GitHub Actions,Post-merge CI success,https://github.com/zulhylmy/EduTrack-SCM/actions/runs/50274760995
+CR-002,2026-12-18T10:23:08Z,Closed,Zulhylmy,Closed as completed,https://github.com/zulhylmy/EduTrack-SCM/issues/13

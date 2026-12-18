@@ -1,11 +1,11 @@
 # EduTrack - Configuration Item Register
 
 Document ID: CM-001
-Version: 0.3
-Status: Updated - Pending Release Review
+Version: 0.6
+Status: v1.1.0 Candidate - Pending Final Review
 Initial draft prepared by: Zulhylmy
 Responsible Owner: Shazariza
-Last Updated: 17 December 2026
+Last Updated: 18 December 2026
 
 ## 1. Purpose
 
@@ -29,28 +29,31 @@ database scripts and testing documents.
 
 | CI ID | Configuration Item | Repository Path | Responsible Owner | Version | Status |
 |---|---|---|---|---|---|
-| REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.0 | Baselined - v1.0.0-req |
-| DOC-001 | Project README | README.md | Zulhylmy | 0.2 | Baselined - v1.0.0-req |
-| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.3 | Updated - Pending Release Review |
-| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.3 | Updated - Pending Release Review |
-| CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.3 | Baseline Verified - Record Pending Review |
-| DES-001 | System Architecture Diagram | design/System_Architecture.md | Fatehah | 0.2 | Baselined - v1.0.0-des |
-| DES-002 | Entity Relationship Diagram | design/ERD.md | Fatehah | 0.2 | Baselined - v1.0.0-des |
-| DES-003 | UML Use Case Diagram | design/Use_Case_Diagram.md, design/Use_Case_Diagram.svg | Fatehah | 0.2 | Baselined - v1.0.0-des |
-| DES-004 | Software Design Document | design/SDD.md | Fatehah | 0.2 | Baselined - v1.0.0-des |
-| SRC-001 | Authentication Module | src/authentication/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| SRC-002 | Portfolio Module | src/portfolio/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| SRC-003 | Assessment Module | src/assessment/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| SRC-004 | Main Flask Application | app.py, src/__init__.py | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| SRC-005 | User Interface Templates | templates/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.2 | Trigger Update - Pending Review |
-| CFG-002 | Software Dependencies | requirements.txt | Irfan | 0.1.0 | Verified |
-| CFG-003 | Git Ignore Configuration | .gitignore | Shazariza | 0.1.0 | Verified |
-| TST-001 | Automated Test Cases | tests/ | Haziqah | 0.1 | 33 Tests Passed - Integrated Regression Passed |
-| TST-002 | QA Test Results | reports/QA_Test_Report.md, reports/test_results.xml, reports/integrated_test_results.xml | Haziqah | 0.2 (report) | QA Approved for Integration - Release Verification Pending |
-| TST-003 | Requirement Traceability Matrix | reports/Requirement_Traceability_Matrix.md | Haziqah | 0.2 | QA Approved for Integration - Release Verification Pending |
-| DB-001 | Database Scripts | database/ | Irfan | 0.1.0 | Approved for Integration - Product Baseline Pending |
-| REL-001 | Release Notes | Release_Notes.md | Shazariza | 0.1 | Prepared - Pending Review |
+| REQ-001 | Software Requirements Specification | SRS.md | Zulhylmy | 1.1 | FR-008 approved and integrated |
+| DOC-001 | Project README | README.md | Zulhylmy | 0.3 | Release documentation updated |
+| CM-001 | Configuration Item Register | CI_Register.md | Shazariza | 0.6 | 25 items - Pending final review |
+| CM-002 | Baseline Management Plan | Baseline_Plan.md | Shazariza | 0.4 | Release control updated |
+| CM-003 | Requirement Baseline Record | Requirement_Baseline_Record.md | Zulhylmy | 0.4 | FR-008 change history recorded |
+| DES-001 | System Architecture Diagram | design/System_Architecture.md | Fatehah | 0.3 | CR-002 reviewed and integrated |
+| DES-002 | Entity Relationship Diagram | design/ERD.md | Fatehah | 0.2 | Unchanged from v1.0.0 baseline |
+| DES-003 | UML Use Case Diagram | design/Use_Case_Diagram.md, design/Use_Case_Diagram.svg | Fatehah | 0.3 | UC-006 reviewed and integrated |
+| DES-004 | Software Design Document | design/SDD.md | Fatehah | 0.3 | FR-008 approved; CR-003 supplement pending final review |
+| SRC-001 | Authentication Module | src/authentication/ | Irfan | 1.1.0 candidate | CR-001 integrated and closed |
+| SRC-002 | Portfolio Module | src/portfolio/ | Irfan | 0.1.0 | Unchanged from v1.0.0 baseline |
+| SRC-003 | Assessment Module | src/assessment/ | Irfan | 1.1.0 candidate | CR-002 integrated and closed |
+| SRC-004 | Main Flask Application | app.py, src/__init__.py | Irfan | 0.1.0 | Unchanged from v1.0.0 baseline |
+| SRC-005 | User Interface Templates | templates/ | Irfan | 1.1.0 candidate | PDF export UI integrated |
+| CFG-001 | CI Workflow Configuration | .github/workflows/ci.yml | Haziqah | 0.3 | Automated configuration logging pending CI |
+| CFG-002 | Software Dependencies | requirements.txt | Irfan | 1.1.0 candidate | PDF dependencies integrated |
+| CFG-003 | Git Ignore Configuration | .gitignore | Shazariza | 0.1.0 | Unchanged from v1.0.0 baseline |
+| TST-001 | Automated Test Cases | tests/ | Haziqah | 1.1.0 candidate | 44 automated tests passed locally |
+| TST-002 | QA Test Results | reports/QA_Test_Report.md, reports/test_results.xml, reports/integrated_test_results.xml, reports/cr001_integrated_results.xml, reports/cr002_integrated_results.xml, reports/cr003_test_results.xml, reports/cr003_integrity_report.json, reports/cr003_benchmark_before.json, reports/cr003_benchmark_after.json | Haziqah | 1.1.0 candidate | Integrated test evidence recorded |
+| TST-003 | Requirement Traceability Matrix | reports/Requirement_Traceability_Matrix.md | Haziqah | 0.4 | 13 requirements mapped |
+| DB-001 | Database Scripts | database/ | Irfan | 1.1.0 candidate | CR-003 integrated and closed |
+| REL-001 | Release Notes | Release_Notes.md | Shazariza | 0.2 | Release candidate documentation prepared |
+| CM-004 | Configuration Change Log | reports/csa/Configuration_Change_Log.csv | Shazariza | 0.1 | All four CR records closed |
+| CM-005 | CR Status History | reports/csa/CR_Status_History.csv | Shazariza | 0.1 | 22 lifecycle events recorded |
+| CM-006 | CSA Report | reports/csa/CSA_Report_v1.1.0.md | Shazariza | 0.2 | Final CSA prepared |
 
 ## 4. Configuration Item Summary
 
@@ -58,14 +61,14 @@ database scripts and testing documents.
 |---|---|
 | Requirement | 1 |
 | Project Documentation | 1 |
-| Configuration Management | 3 |
+| Configuration Management | 6 |
 | System Design | 4 |
 | Source Code | 5 |
 | Configuration Files | 3 |
 | Testing Documents | 3 |
 | Database Scripts | 1 |
 | Release Documentation | 1 |
-| Total | 22 |
+| Total | 25 |
 
 ## 5. Configuration Status Definitions
 
@@ -85,7 +88,7 @@ database scripts and testing documents.
 Testing, peer review and integration approval do
 not automatically establish an official baseline.
 
-## 6. Repository Location References
+## 6. Historical Repository Location References
 
 | Configuration Group | Current Location |
 |---|---|
@@ -111,7 +114,7 @@ The previously tagged baseline snapshots remain
 unchanged. Current document revisions are managed
 separately through controlled release preparation.
 
-## 7. Review and Verification References
+## 7. Historical Review and Verification References
 
 | Reference | Description |
 |---|---|
@@ -157,7 +160,7 @@ https://github.com/zulhylmy/EduTrack-SCM/actions/runs/49988385429
 |---|---|---|---|
 | Requirement | v1.0.0-req | Established | e1ba6f5dcb30a9e4bd5de2306d5ac7c74d159e7b |
 | Design | v1.0.0-des | Established | 34a09f0f5878a34e7b583f73048f322cc2908310 |
-| Product | v1.0.0-prod | Pending Establishment | TBD |
+| Product | v1.0.0-prod | Established | 48c17495762301a2496abf62d91e7e3eff4a0360 |
 
 Official baseline status must only be updated
 after the baseline tags and target commits
@@ -204,7 +207,7 @@ Approval Date: 17 December 2026
 
 Reviewed Document Version: 0.2
 
-This historical approval applies to Version 0.2. Version 0.3 remains pending release review.
+This historical approval applies to Version 0.2. Version 0.3 was subsequently included in approved release preparation PR #10.
 
 Decision: Approved for Integration
 
@@ -236,7 +239,7 @@ will be updated after the remaining formal
 reviews and baseline verification procedures
 have been completed.
 
-## 12. Outstanding Activities
+## 12. Historical Initial Release Activities
 
 - Review updated configuration records.
 - Review Release Notes.
@@ -246,3 +249,42 @@ have been completed.
 - Promote the approved product to main.
 - Establish and verify v1.0.0-prod.
 - Execute formal Change Requests after Product Baseline establishment.
+
+## 13. Current Release Configuration Status
+
+Target release: v1.1.0
+
+Working branch:
+feature/release-v1.1.0-preparation
+
+- Original requirement, design and product baselines preserved.
+- CR-001 integrated through PR #17 and closed.
+- CR-003 integrated through PR #16 and closed.
+- CR-002 integrated through PR #18 and closed.
+- CR-004 rejected and closed without implementation.
+- Integrated regression: 44/44 passed locally.
+- Merge conflict resolved in commit 81408a6.
+- Final release approval and tag remain pending.
+
+Component versions labelled as candidate identify
+their intended release, not independent release tags.
+
+Historical sections record earlier project states.
+
+## 14. Revision Update
+
+Version 0.4 records 24 configuration items,
+including the new structured CSA records.
+
+Final review and release authorization remain pending.
+
+## 15. Final CSA Register Update
+
+Version 0.5 records 25 configuration items.
+
+All four Change Requests are closed.
+Three approved changes are integrated into develop.
+The rejected enhancement remains excluded.
+
+Final release approval and baseline promotion
+remain pending.
